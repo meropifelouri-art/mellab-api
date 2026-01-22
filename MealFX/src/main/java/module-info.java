@@ -1,6 +1,8 @@
 module gr.unipi.MealsFX {
-    requires javafx.controls;
-	requires javafx.graphics;
+	exports gr.unipi.MealsFX;
+
 	requires javafx.base;
-    exports gr.unipi.MealsFX;
+	requires javafx.controls;
+	requires javafx.graphics;
+	requires mealsAPI;
 }

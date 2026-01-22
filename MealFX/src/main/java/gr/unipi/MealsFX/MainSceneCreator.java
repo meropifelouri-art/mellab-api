@@ -10,19 +10,15 @@ import javafx.scene.layout.FlowPane;
 public class MainSceneCreator implements EventHandler<MouseEvent> {
 	FlowPane rootFlowPane;
 	Button mealsBtn, randomMealBtn, favoriteBtn, cookedBtn;
-	int width, height;
 	
 	
-	
-	public MainSceneCreator(int width, int height) {
+	public MainSceneCreator() {
 		
-		this.width=width;
-		this.height=height;
+	
 		rootFlowPane=new FlowPane();
     	mealsBtn=new Button("Meals");
     	mealsBtn.setMinSize(120, 30);
-    	randomMealBtn=new Button("Random Meal");
-    	randomMealBtn.setMinSize(120, 30);
+    	
     	favoriteBtn= new Button("Favorite");
     	favoriteBtn.setMinSize(120, 30);
     	cookedBtn= new Button("Cooked");
@@ -42,20 +38,15 @@ public class MainSceneCreator implements EventHandler<MouseEvent> {
 	}
 	
 	Scene createScene() {
-		Scene s= new Scene(rootFlowPane, width, height);
-		return s;
+		 return new Scene(rootFlowPane, 650, 300);
 	
 	}
 	
-    	
-    	
-
 
 	@Override
 	public void handle(MouseEvent event) {
 		if(event.getSource()==mealsBtn) {
-   		 App.primaryStage.setTitle("Meal Window");
-   		 App.primaryStage.setScene(App.mealScene);
+			App.primaryStage.setScene(App.mealScene);
    		}
    		 else if(event.getSource()==randomMealBtn)
    			System.out.println("You clicked on Button Random Meal");

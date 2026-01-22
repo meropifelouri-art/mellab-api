@@ -18,36 +18,21 @@ public class App extends Application  {
 	
     @Override
     public void start(Stage primaryStage) {
-    	this.primaryStage=primaryStage; 
+    	 App.primaryStage = primaryStage;
     	
     	
-    	
-    	MainSceneCreator mainSceneCreator=new MainSceneCreator(650,300);
-    	mainScene= mainSceneCreator.createScene();
-    	
-    	MealSceneCreator mealSceneCreator=new MealSceneCreator(650, 300);
-    	mealScene=mealSceneCreator.createScene();
-    	
-    	
-    	
-    	
-    	
-    	
-      primaryStage.setTitle("MainFX Window"); 
-      primaryStage.setScene(mainScene);
-      
-      
-      
-      
-      primaryStage.show();
-    	
-    	
-    	
-    	
-    }
-    public static void main(String[] args) {
-        launch();
-    }
-	
+    	 MainSceneCreator mainSceneCreator = new MainSceneCreator();
+         App.mainScene = mainSceneCreator.createScene();
 
-}
+         MealSceneCreator mealSceneCreator = new MealSceneCreator();
+         App.mealScene = mealSceneCreator.createScene();
+
+         App.primaryStage.setTitle("MainFX Window");
+         App.primaryStage.setScene(App.mainScene);
+         App.primaryStage.show();
+     }
+
+     public static void main(String[] args) {
+         launch();
+     }
+ }

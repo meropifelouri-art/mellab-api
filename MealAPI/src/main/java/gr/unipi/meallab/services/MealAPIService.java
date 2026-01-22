@@ -33,7 +33,7 @@ public class MealAPIService {
 		
 	}
 
-	// Search by name --> https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata
+	// Search by name -- https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata
 	public List<MealInfo> searchByName(String name) throws MealLabAPIException {
 	    List<MealInfo> mealInfoList = new java.util.ArrayList<>();
 
@@ -84,7 +84,7 @@ public class MealAPIService {
 	    return mealInfoList;
 	}
 
-	// Search by ingredient --> https://www.themealdb.com/api/json/v1/1/filter.php?i=Chicken
+	// Search by ingredient -- https://www.themealdb.com/api/json/v1/1/filter.php?i=Chicken
 	public List<MealInfo> searchByIngredient(String ingredient) throws MealLabAPIException {
 	    List<MealInfo> mealInfoList = new ArrayList<>();
 
@@ -135,7 +135,7 @@ public class MealAPIService {
 	}
 
 	
-	// Lookup meal by id --> https://www.themealdb.com/api/json/v1/1/lookup.php?i=
+	// Lookup meal by id -- https://www.themealdb.com/api/json/v1/1/lookup.php?i=
 	public Meals lookupMealById(String id) throws MealLabAPIException {
 	    try {
 	        URIBuilder uriBuilder = new URIBuilder(API_URL + "lookup.php")
@@ -177,7 +177,7 @@ public class MealAPIService {
 	    }
 	}
 	
-	// Random meal --> https://www.themealdb.com/api/json/v1/1/random.php
+	// Random meal -- https://www.themealdb.com/api/json/v1/1/random.php
 	public Meals getRandomMeal() throws MealLabAPIException {
 	    try {
 	        URIBuilder uriBuilder = new URIBuilder(API_URL + "random.php");
