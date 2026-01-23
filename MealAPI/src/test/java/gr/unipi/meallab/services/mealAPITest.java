@@ -6,6 +6,7 @@ import org.junit.Test;
 
 import gr.unipi.meallab.exception.MealLabAPIException;
 import gr.unipi.meallab.model.themealdb.Meals;
+import gr.unipi.meallab.model1.MealDetails;
 import gr.unipi.meallab.model1.MealInfo;
 import gr.unipi.meallab.services.MealAPIService;
 
@@ -80,6 +81,25 @@ public class mealAPITest {
                 + "\nName: " + meal.getStrMeal()
                 + "\nCategory: " + meal.getStrCategory()
                 + "\nArea: " + meal.getStrArea()
+                + "\n--------------------");
+    }
+    @Test
+    public void testMealDetailsById() throws MealLabAPIException {
+        MealAPIService mas = new MealAPIService("https://www.themealdb.com/api/json/v1/1/");
+        MealDetails details = mas.getMealDetailsById("52772");
+
+        Assert.assertNotNull(details);
+        Assert.assertNotNull(details.getIdMeal());
+        Assert.assertNotNull(details.getStrMeal());
+        Assert.assertNotNull(details.getStrInstructions());
+        Assert.assertFalse(details.getIngredientsWithMeasures().isEmpty());
+
+        System.out.println("MEAL DETAILS"
+                + "\nID: " + details.getIdMeal()
+                + "\nName: " + details.getStrMeal()
+                + "\nCategory: " + details.getStrCategory()
+                + "\nArea: " + details.getStrArea()
+                + "\nIngredients: " + details.getIngredientsWithMeasures().size()
                 + "\n--------------------");
     }
 
