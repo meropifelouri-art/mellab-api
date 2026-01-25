@@ -30,33 +30,9 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.util.Callback;
 
-public class FavoriteSceneCreator implements EventHandler<MouseEvent> {
+public class FavoriteSceneCreator extends OtherSceneCreator {
 	
-	BorderPane rootPane;
-    VBox topContainer;
-    FlowPane topControls;
-    VBox detailsBox;
-
-    Label titleLbl, searchLbl;
-    TextField paramField;
-    Button searchByIngredientBtn, searchMealBtn, randomMealBtn, showDetailsBtn, backBtn;
-    Button removeFromFavoritesBtn, addToCookedBtn, removeFromCookedBtn;
-    
-    TableView<MealInfo> mealTableView;
-    TextArea detailsArea;
-    ImageView mealImageView;
-
-    MealAPIService mas = new MealAPIService("https://www.themealdb.com/api/json/v1/1/");
-
-    String BG_COLOR = "-fx-background-color: #FFFFF0;"; // Ivory (ζαχαριιι)    
- 
-    String OLIVE_BTN = "-fx-background-color: #556B2F; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20; -fx-cursor: hand;";
-    
-    String LIGHT_OLIVE_BTN = "-fx-background-color: #6B8E23; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20; -fx-cursor: hand;";
-    
-    String GRAY_GREEN_BTN = "-fx-background-color: #8FBC8F; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20; -fx-cursor: hand;";
-    
-    String TEXT_FIELD_STYLE = "-fx-background-radius: 15; -fx-border-color: #556B2F; -fx-border-radius: 15; -fx-padding: 5;";
+    Button addToCookedBtn;
 
     public FavoriteSceneCreator() {
     	
@@ -64,11 +40,39 @@ public class FavoriteSceneCreator implements EventHandler<MouseEvent> {
     	rootPane.setPadding(new Insets(20));
     	rootPane.setStyle(BG_COLOR);
     	
+    	createTopContainer("Favorite - TheMealDB");
+    	
+        rootPane.setTop(topContainer);
+        
+        createMealTableView();
+        
+        rootPane.setCenter(mealTableView);
+        
+        // --- Right (Details) ---
+        createDetailsBox();
+        rootPane.setRight(detailsBox);
+
+        // Events
+        /*
+         * *** Den xreiazontai ***
+        
+        searchByIngredientBtn.setOnMouseClicked(this);
+        searchMealBtn.setOnMouseClicked(this);
+        randomMealBtn.setOnMouseClicked(this);
+        */
+        removeFromFavoritesBtn.setOnMouseClicked(this);
+        addToCookedBtn.setOnMouseClicked(this);
+        showDetailsBtn.setOnMouseClicked(this);
+        backBtn.setOnMouseClicked(this);
+    }
+    
+    protected void createTopContainer(String title) {
+    	
     	topContainer = new VBox(15);
     	topContainer.setAlignment(Pos.CENTER);
     	topContainer.setPadding(new Insets(0, 0, 20, 0));
     	
-    	titleLbl = new Label("Favorite - TheMealDB");
+    	titleLbl = new Label(title);
     	titleLbl.setFont(Font.font("Verdana", FontWeight.BOLD, 28));
         titleLbl.setTextFill(Color.web("#2F4F4F")); // Dark Slate Gray
         
@@ -107,112 +111,10 @@ public class FavoriteSceneCreator implements EventHandler<MouseEvent> {
         
         addToCookedBtn = new Button("Add To Cooked");
         addToCookedBtn.setStyle(OLIVE_BTN);
-        
-        removeFromCookedBtn = new Button("Remove From Cooked");
-        removeFromCookedBtn.setStyle(OLIVE_BTN);
 
-        topControls.getChildren().addAll(backBtn, removeFromFavoritesBtn, addToCookedBtn,
-        		removeFromCookedBtn);
+        topControls.getChildren().addAll(backBtn, removeFromFavoritesBtn, addToCookedBtn);
         
         topContainer.getChildren().addAll(titleLbl, topControls);
-        rootPane.setTop(topContainer);
-        
-        mealTableView = new TableView<>();
-        mealTableView.setFixedCellSize(80);
-    
-        mealTableView.setStyle("-fx-background-color: white; -fx-border-color: #556B2F; -fx-border-width: 6px;");
-        
-        TableColumn<MealInfo, String> idCol = new TableColumn<>("ID");
-        idCol.setCellValueFactory(new PropertyValueFactory<>("idMeal"));
-        idCol.setPrefWidth(60);
-        
-        TableColumn<MealInfo, String> imageCol = new TableColumn<>("Photo");
-        imageCol.setCellValueFactory(new PropertyValueFactory<>("strMealThumb"));
-        imageCol.setPrefWidth(120);
-
-        imageCol.setCellFactory(new Callback<TableColumn<MealInfo, String>, TableCell<MealInfo, String>>() {
-            @Override
-            public TableCell<MealInfo, String> call(TableColumn<MealInfo, String> param) {
-                return new TableCell<MealInfo, String>() {
-                    final ImageView imageView = new ImageView();
-                    @Override
-                    protected void updateItem(String url, boolean empty) {
-                        super.updateItem(url, empty);
-                        if (empty || url == null) {
-                            setGraphic(null);
-                        } else {
-                            imageView.setImage(new Image(url, true)); 
-                            imageView.setFitHeight(70); 
-                            imageView.setPreserveRatio(true);
-                            
-                            // Στρογγυλεμeνες aκρες, αλλα δεν μ αρεσει τλκ
-                            javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle(
-                                imageView.getFitHeight(), imageView.getFitHeight()
-                            );
-                            clip.setArcWidth(15);
-                            clip.setArcHeight(15);
-                            imageView.setClip(clip);
-                            
-                            setGraphic(imageView);
-                        }
-                    }
-                };
-            }
-        });
-
-        TableColumn<MealInfo, String> nameCol = new TableColumn<>("Meal Name");
-        nameCol.setCellValueFactory(new PropertyValueFactory<>("strMeal"));
-        nameCol.setPrefWidth(220);
-        nameCol.setStyle("-fx-alignment: CENTER; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2F4F4F;");
-
-        mealTableView.getColumns().addAll(idCol, imageCol, nameCol);
-        rootPane.setCenter(mealTableView);
-        
-        // --- Right (Details) ---
-        detailsBox = new VBox(15);
-        detailsBox.setPadding(new Insets(0, 0, 0, 20));
-        detailsBox.setAlignment(Pos.TOP_CENTER);
-        detailsBox.setPrefWidth(350);
-
-        showDetailsBtn = new Button("Show Full Details");
-        showDetailsBtn.setStyle(OLIVE_BTN);
-        showDetailsBtn.setPrefWidth(200);
-        showDetailsBtn.setEffect(new DropShadow(5, Color.GRAY));
-
-        mealImageView = new ImageView();
-        mealImageView.setFitWidth(280);
-        mealImageView.setPreserveRatio(true);
-
-        mealImageView.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
-
-        detailsArea = new TextArea();
-        detailsArea.setWrapText(true);
-        detailsArea.setEditable(false);
-        detailsArea.setPromptText("Select a meal to see details...");
-        detailsArea.setPrefHeight(400);
-       
-        detailsArea.setStyle("-fx-control-inner-background: #F5F5DC; -fx-font-family: 'Consolas'; -fx-text-fill: #333333;"); 
-
-        detailsBox.getChildren().addAll(showDetailsBtn, mealImageView, detailsArea);
-        rootPane.setRight(detailsBox);
-
-        // Events
-        /*
-         * *** Den xreiazontai ***
-        
-        searchByIngredientBtn.setOnMouseClicked(this);
-        searchMealBtn.setOnMouseClicked(this);
-        randomMealBtn.setOnMouseClicked(this);
-        */
-        removeFromFavoritesBtn.setOnMouseClicked(this);
-        addToCookedBtn.setOnMouseClicked(this);
-        removeFromCookedBtn.setOnMouseClicked(this);
-        showDetailsBtn.setOnMouseClicked(this);
-        backBtn.setOnMouseClicked(this);
-    }
-    
-    Scene createScene() {
-        return new Scene(rootPane, 1100, 700);
     }
     
 	@Override
@@ -228,9 +130,6 @@ public class FavoriteSceneCreator implements EventHandler<MouseEvent> {
         else if (event.getSource() == addToCookedBtn) {
         	System.out.println("Added to cooked test");
         }
-        else if (event.getSource() == removeFromCookedBtn) {
-        	System.out.println("Removed from cooked test");
-        }
 		else if (event.getSource() == showDetailsBtn) {
             MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
             if (selected == null) {
@@ -245,41 +144,5 @@ public class FavoriteSceneCreator implements EventHandler<MouseEvent> {
             }
         }
 	}
-	
-	private void showMealDetailsInUI(MealDetails m) {
-        try {
-            if (m.getStrMealThumb() != null && !m.getStrMealThumb().isEmpty()) {
-                Image img = new Image(m.getStrMealThumb(), true);
-                mealImageView.setImage(img);
-            } else {
-                mealImageView.setImage(null);
-            }
-        } catch (Exception e) {
-            System.err.println("Image load failed: " + e.getMessage());
-        }
-
-        StringBuilder sb = new StringBuilder();
-        sb.append("NAME: ").append(m.getStrMeal()).append("\n");
-        sb.append("CATEGORY: ").append(m.getStrCategory()).append("\n");
-        sb.append("AREA: ").append(m.getStrArea()).append("\n\n");
-        
-        sb.append("--- INGREDIENTS ---\n");
-        for (String line : m.getIngredientsWithMeasures()) {
-            sb.append("• ").append(line).append("\n");
-        }
-        sb.append("\n--- INSTRUCTIONS ---\n");
-        sb.append(m.getStrInstructions());
-
-        detailsArea.setText(sb.toString());
-        detailsArea.setScrollTop(0);
-    }
-	
-	private void showError(String title, String content) {
-        Alert a = new Alert(AlertType.ERROR);
-        a.setTitle(title);
-        a.setHeaderText(null);
-        a.setContentText(content);
-        a.show();
-    }
 
 }
