@@ -12,4 +12,5 @@ module mealsAPI {
 	requires org.apache.httpcomponents.httpcore;
 	
 	opens gr.unipi.meallab.model.themealdb to com.fasterxml.jackson.databind;
+	opens gr.unipi.meallab.model1 to com.fasterxml.jackson.databind;
 }

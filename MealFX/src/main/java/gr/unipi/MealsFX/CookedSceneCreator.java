@@ -1,5 +1,7 @@
 package gr.unipi.MealsFX;
 
+import java.util.List;
+
 import gr.unipi.meallab.exception.MealLabAPIException;
 import gr.unipi.meallab.model1.MealDetails;
 import gr.unipi.meallab.model1.MealInfo;
@@ -36,6 +38,7 @@ public class CookedSceneCreator extends OtherSceneCreator {
 
     public CookedSceneCreator() {
     	
+        
     	rootPane = new BorderPane();
     	rootPane.setPadding(new Insets(20));
     	rootPane.setStyle(BG_COLOR);
@@ -45,7 +48,22 @@ public class CookedSceneCreator extends OtherSceneCreator {
         
         createMealTableView();
         rootPane.setCenter(mealTableView);
+     // --- ΤΟ ΚΟΜΜΑΤΙ ΠΟΥ ΕΛΕΙΠΕ ΓΙΑ ΤΑ COOKED ---
+        mealTableView.getItems().clear();
         
+        // 1. Παίρνουμε τη λίστα Cooked από τον Manager
+        java.util.List<gr.unipi.meallab.model1.MealDetails> cookedList = MealDataManager.getCooked();
+        
+        System.out.println("DEBUG: Cooked list size: " + cookedList.size()); // Για να το δεις στην κονσόλα
+        
+        // 2. Γεμίζουμε τον πίνακα
+        for (gr.unipi.meallab.model1.MealDetails m : cookedList) {
+            gr.unipi.meallab.model1.MealInfo info = new gr.unipi.meallab.model1.MealInfo(
+                m.getIdMeal(), m.getStrMeal(), m.getStrMealThumb()
+            );
+            mealTableView.getItems().add(info);
+        }
+        // -------------------------------------------
         // --- Right (Details) ---
         createDetailsBox();
         rootPane.setRight(detailsBox);
@@ -67,12 +85,31 @@ public class CookedSceneCreator extends OtherSceneCreator {
 		else if (event.getSource() == addToFavoritesBtn) {
 			System.out.println("Added to favorites test");
 		}
-        else if (event.getSource() == removeFromFavoritesBtn) {
-        	System.out.println("Removed from favorites test");
-        }
+      
         else if (event.getSource() == removeFromCookedBtn) {
-        	System.out.println("Removed from cooked test");
+        	// 1. Βρίσκουμε ποιο φαγητό είναι επιλεγμένο
+            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+            
+            if (selected != null) {
+                // 2. Αφαίρεση από τον πίνακα
+                mealTableView.getItems().remove(selected);
+                
+                // 3. Αφαίρεση από το JSON αρχείο
+                MealDataManager.removeFromCookedById(selected.getIdMeal());
+                
+                // 4. Καθαρισμός λεπτομερειών αν χρειάζεται
+                if (currentDisplayedMeal != null && currentDisplayedMeal.getIdMeal().equals(selected.getIdMeal())) {
+                    detailsArea.clear();
+                    mealImageView.setImage(null);
+                    currentDisplayedMeal = null;
+                }
+                
+                System.out.println("Removed from Cooked: " + selected.getStrMeal());
+            } else {
+                showError("Selection Error", "Please select a meal to remove.");
+            }
         }
+        
 		else if (event.getSource() == showDetailsBtn) {
             MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
             if (selected == null) {

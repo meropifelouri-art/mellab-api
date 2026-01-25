@@ -1,5 +1,7 @@
 package gr.unipi.MealsFX;
 
+import java.util.List;
+
 import gr.unipi.meallab.exception.MealLabAPIException;
 import gr.unipi.meallab.model1.MealDetails;
 import gr.unipi.meallab.model1.MealInfo;
@@ -36,15 +38,42 @@ public class FavoriteSceneCreator extends OtherSceneCreator {
 
     public FavoriteSceneCreator() {
     	
-    	rootPane = new BorderPane();
+    	
+    	
+
+       
+        
+        
+      
+        rootPane = new BorderPane();
     	rootPane.setPadding(new Insets(20));
     	rootPane.setStyle(BG_COLOR);
-    	
-    	createTopContainer("Favorite - TheMealDB");
+  	    createTopContainer("Favorite - TheMealDB");
     	
         rootPane.setTop(topContainer);
         
         createMealTableView();
+        
+        // --- ΠΡΟΣΘΗΚΗ: ΓΕΜΙΣΜΑ ΠΙΝΑΚΑ ---
+        // 1. Καθαρίζουμε τον πίνακα για σιγουριά
+        mealTableView.getItems().clear();
+        
+        // 2. Παίρνουμε τη λίστα από την "Αποθήκη" (MealDataManager)
+        List<MealDetails> favs = MealDataManager.getFavorites();
+        
+        // 3. Debugging: Τυπώνουμε στην κονσόλα για να δούμε αν έχει δεδομένα
+        System.out.println("Loading Favorites... Found: " + favs.size());
+
+        // 4. Μετατρέπουμε κάθε MealDetails σε MealInfo και το βάζουμε στον πίνακα
+        for (MealDetails m : favs) {
+            MealInfo info = new MealInfo(m.getIdMeal(), m.getStrMeal(), m.getStrMealThumb());
+            mealTableView.getItems().add(info);
+        }
+        // --------------------------------
+        
+        
+        
+        
         
         rootPane.setCenter(mealTableView);
         
@@ -125,8 +154,29 @@ public class FavoriteSceneCreator extends OtherSceneCreator {
             App.primaryStage.setScene(App.mainScene);
         }
         else if (event.getSource() == removeFromFavoritesBtn) {
-        	System.out.println("Removed from favorites test");
+        	// 1. Βρίσκουμε ποιο φαγητό είναι επιλεγμένο στον πίνακα
+            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+            
+            if (selected != null) {
+                // 2. Το σβήνουμε από τον πίνακα (για να φύγει από τα μάτια μας)
+                mealTableView.getItems().remove(selected);
+                
+                // 3. Το σβήνουμε από το JSON αρχείο μέσω του Manager
+                MealDataManager.removeFromFavoritesById(selected.getIdMeal());
+                
+                // 4. (Προαιρετικό) Αν δεξιά βλέπαμε τις λεπτομέρειες αυτού του φαγητού, τις καθαρίζουμε
+                if (currentDisplayedMeal != null && currentDisplayedMeal.getIdMeal().equals(selected.getIdMeal())) {
+                    detailsArea.clear();
+                    mealImageView.setImage(null);
+                    currentDisplayedMeal = null;
+                }
+                
+                System.out.println("Removed from Favorites: " + selected.getStrMeal());
+            } else {
+                showError("Selection Error", "Please select a meal to remove.");
+            }
         }
+        
         else if (event.getSource() == addToCookedBtn) {
         	System.out.println("Added to cooked test");
         }

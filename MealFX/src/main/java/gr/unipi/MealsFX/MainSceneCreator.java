@@ -49,10 +49,12 @@ public class MainSceneCreator implements EventHandler<MouseEvent> {
 			App.primaryStage.setScene(App.mealScene);
    		}
    		else if(event.getSource() == favoriteBtn) {
-   			App.primaryStage.setScene(App.favoriteScene);
+   			FavoriteSceneCreator fav = new FavoriteSceneCreator();
+            App.primaryStage.setScene(fav.createScene());
    		}
    		else if(event.getSource() == cookedBtn) {
-   			App.primaryStage.setScene(App.cookedScene);  				
+   			CookedSceneCreator cooked = new CookedSceneCreator();
+            App.primaryStage.setScene(cooked.createScene());	
    		}
 	}
 	

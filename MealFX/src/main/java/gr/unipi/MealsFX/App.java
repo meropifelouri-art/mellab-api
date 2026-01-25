@@ -19,7 +19,9 @@ public class App extends Application  {
     @Override
     public void start(Stage primaryStage) {
     	 App.primaryStage = primaryStage;
-    	
+    	 
+    	 MealDataManager.loadData();
+    	 
     	 MainSceneCreator mainSceneCreator = new MainSceneCreator();
          App.mainScene = mainSceneCreator.createScene();
 

@@ -5,4 +5,5 @@ module gr.unipi.MealsFX {
 	requires javafx.controls;
 	requires javafx.graphics;
 	requires mealsAPI;
+	requires com.fasterxml.jackson.databind;
 }

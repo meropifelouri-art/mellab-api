@@ -1,24 +1,28 @@
 package gr.unipi.meallab.model1;
 
 import java.util.ArrayList;
-
 import java.util.List;
-
 import gr.unipi.meallab.model.themealdb.Meals;
 
 public class MealDetails {
 
-    private final String idMeal;
-    private final String strMeal;
-    private final String strMealThumb;
-    private final String strInstructions;
-    private final String strCategory;
-    private final String strArea;
+    // Αφαιρέσαμε το 'final' για να μπορούμε να τα αλλάξουμε (απαραίτητο για το JSON/CSV)
+    private String idMeal;
+    private String strMeal;
+    private String strMealThumb;
+    private String strInstructions;
+    private String strCategory;
+    private String strArea;
 
-    
-    private final List<String> ingredientsWithMeasures;
+    private List<String> ingredientsWithMeasures;
 
-    public MealDetails(Meals m) { // we take the values from meals and we lock them here!!!!
+    // --- 1. Ο ΚΕΝΟΣ CONSTRUCTOR (ΑΠΑΡΑΙΤΗΤΟΣ ΓΙΑ ΤΟ JSON) ---
+    public MealDetails() {
+        // Τον χρειάζεται η Jackson βιβλιοθήκη για να δημιουργήσει το αντικείμενο
+    }
+
+    // --- 2. Ο CONSTRUCTOR ΠΟΥ ΕΙΧΕΣ (ΓΙΑ ΤΟ API) ---
+    public MealDetails(Meals m) { 
         this.idMeal = m.getIdMeal();
         this.strMeal = m.getStrMeal();
         this.strMealThumb = m.getStrMealThumb();
@@ -26,11 +30,11 @@ public class MealDetails {
         this.strCategory = m.getStrCategory();
         this.strArea = m.getStrArea();
 
-        this.ingredientsWithMeasures = buildIngredientsWithMeasures(m);    //den kouvalame 20fields , we make a clear list
+        this.ingredientsWithMeasures = buildIngredientsWithMeasures(m);   
     }
 
     private List<String> buildIngredientsWithMeasures(Meals m) {
-        List<String> list = new ArrayList<>();   //empty list , we fulfill it
+        List<String> list = new ArrayList<>();   
 
         String[] ingredients = new String[] {
             m.getStrIngredient1(), m.getStrIngredient2(), m.getStrIngredient3(), m.getStrIngredient4(), m.getStrIngredient5(),
@@ -46,50 +50,38 @@ public class MealDetails {
             m.getStrMeasure16(), m.getStrMeasure17(), m.getStrMeasure18(), m.getStrMeasure19(), m.getStrMeasure20()
         };
 
-        for (int i = 0; i < ingredients.length; i++) {  //kanei loop apo 0-19 
+        for (int i = 0; i < ingredients.length; i++) { 
             String ing = ingredients[i];
-            if (ing == null || ing.equals("")) {  //if some ingredient doesnt exist , no ""
+            if (ing == null || ing.trim().equals("")) { 
                 continue;
             }
 
             String meas = measures[i];
-            if (meas == null || meas.equals("")) {
-                list.add(ing);      //an den yparhei meas vazo mono ingredient
+            if (meas == null || meas.trim().equals("")) {
+                list.add(ing);      
             } else {
-                list.add(ing + " - " + meas); //allios vazo ing-meas
+                list.add(ing + " - " + meas); 
             }
         }
 
         return list;
     }
 
-    public String getIdMeal() {
-        return idMeal;
-    }
+    // --- GETTERS ---
+    public String getIdMeal() { return idMeal; }
+    public String getStrMeal() { return strMeal; }
+    public String getStrMealThumb() { return strMealThumb; }
+    public String getStrInstructions() { return strInstructions; }
+    public String getStrCategory() { return strCategory; }
+    public String getStrArea() { return strArea; }
+    public List<String> getIngredientsWithMeasures() { return ingredientsWithMeasures; }
 
-    public String getStrMeal() {
-        return strMeal;
-    }
-
-    public String getStrMealThumb() {
-        return strMealThumb;
-    }
-
-    public String getStrInstructions() {
-        return strInstructions;
-    }
-
-    public String getStrCategory() {
-        return strCategory;
-    }
-
-    public String getStrArea() {
-        return strArea;
-    }
-
-    public List<String> getIngredientsWithMeasures() {
-        return ingredientsWithMeasures;
-    }
+    // --- 3. SETTERS (ΑΠΑΡΑΙΤΗΤΟΙ ΓΙΑ ΤΟ JSON) ---
+    public void setIdMeal(String idMeal) { this.idMeal = idMeal; }
+    public void setStrMeal(String strMeal) { this.strMeal = strMeal; }
+    public void setStrMealThumb(String strMealThumb) { this.strMealThumb = strMealThumb; }
+    public void setStrInstructions(String strInstructions) { this.strInstructions = strInstructions; }
+    public void setStrCategory(String strCategory) { this.strCategory = strCategory; }
+    public void setStrArea(String strArea) { this.strArea = strArea; }
+    public void setIngredientsWithMeasures(List<String> ingredientsWithMeasures) { this.ingredientsWithMeasures = ingredientsWithMeasures; }
 }
-
-    

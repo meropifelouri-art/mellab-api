@@ -152,12 +152,56 @@ public class MealSceneCreator extends OtherSceneCreator {
             }
         
         }
+     // --- ΕΔΩ ΕΙΝΑΙ Η ΑΛΛΑΓΗ ΓΙΑ TA FAVORITES ---
         else if (event.getSource() == addToFavoritesBtn) {
-        	System.out.println("Added to favorites test");
+            // 1. Βλέπουμε τι έχει επιλέξει ο χρήστης στον πίνακα
+            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+            
+            if (selected != null) {
+                try {
+                    // 2. ΚΑΤΕΒΑΣΜΑ: Φέρνουμε τα πλήρη στοιχεία από το API τώρα!
+                    MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
+                    
+                    // 3. ΕΜΦΑΝΙΣΗ: Τα δείχνουμε και δεξιά (καλό UX)
+                    showMealDetailsInUI(details);
+                    
+                    // 4. ΑΠΟΘΗΚΕΥΣΗ: Στέλνουμε στον Manager
+                    MealDataManager.addToFavorites(details);
+                    
+                    showInfo("Success", "Added to Favorites!");
+                } catch (MealLabAPIException e) {
+                    showError("API Error", "Could not fetch details: " + e.getMessage());
+                }
+            } else {
+                showError("Selection Error", "Please select a meal from the table first.");
+            }
         }
+        // --- ΕΔΩ ΕΙΝΑΙ Η ΑΛΛΑΓΗ ΓΙΑ TA COOKED ---
         else if (event.getSource() == addToCookedBtn) {
-        	System.out.println("Added to cooked test");
+            // 1. Βλέπουμε τι έχει επιλέξει ο χρήστης
+            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+            
+            if (selected != null) {
+                try {
+                    // 2. ΚΑΤΕΒΑΣΜΑ
+                    MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
+                    
+                    // 3. ΕΜΦΑΝΙΣΗ
+                    showMealDetailsInUI(details);
+                    
+                    // 4. ΑΠΟΘΗΚΕΥΣΗ
+                    MealDataManager.addToCooked(details);
+                    
+                    showInfo("Success", "Marked as Cooked!");
+                } catch (MealLabAPIException e) {
+                    showError("API Error", "Could not fetch details: " + e.getMessage());
+                }
+            } else {
+                showError("Selection Error", "Please select a meal from the table first.");
+            }
         }
+        // -------------------------------------------
+        
         else if (event.getSource() == showDetailsBtn) {
             MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
             if (selected == null) {

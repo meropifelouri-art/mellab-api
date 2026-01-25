@@ -35,7 +35,7 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
 
     Label titleLbl;
     Button showDetailsBtn, backBtn, removeFromFavoritesBtn, removeFromCookedBtn;
-    
+    protected MealDetails currentDisplayedMeal;
     TableView<MealInfo> mealTableView;
     TextArea detailsArea;
     ImageView mealImageView;
@@ -146,6 +146,7 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
 	
 	protected void showMealDetailsInUI(MealDetails m) {
 		try {
+			this.currentDisplayedMeal = m;
             if (m.getStrMealThumb() != null && !m.getStrMealThumb().isEmpty()) {
                 Image img = new Image(m.getStrMealThumb(), true);
                 mealImageView.setImage(img);
