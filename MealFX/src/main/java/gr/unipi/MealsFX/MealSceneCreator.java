@@ -134,11 +134,23 @@ public class MealSceneCreator extends OtherSceneCreator {
         else if (event.getSource() == randomMealBtn) {
             try {
                 MealDetails randomMeal = mas.getRandomMealDetails();
+                MealInfo info = new MealInfo(
+                    randomMeal.getIdMeal(), 
+                    randomMeal.getStrMeal(), 
+                    randomMeal.getStrMealThumb()
+                );
+
+          
                 mealTableView.getItems().clear();
+                
+              
+                mealTableView.getItems().add(info);
                 showMealDetailsInUI(randomMeal);
+
             } catch (MealLabAPIException e) {
                 showError("API Error", e.getMessage());
             }
+        
         }
         else if (event.getSource() == addToFavoritesBtn) {
         	System.out.println("Added to favorites test");
