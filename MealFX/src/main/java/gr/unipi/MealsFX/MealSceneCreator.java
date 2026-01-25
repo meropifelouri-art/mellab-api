@@ -43,6 +43,7 @@ public class MealSceneCreator implements EventHandler<MouseEvent> {
     Label titleLbl, searchLbl;
     TextField paramField;
     Button searchByIngredientBtn, searchMealBtn, randomMealBtn, showDetailsBtn, backBtn;
+    Button addToFavoritesBtn, removeFromFavoritesBtn, addToCookedBtn, removeFromCookedBtn;
     
     TableView<MealInfo> mealTableView;
     TextArea detailsArea;
@@ -50,9 +51,7 @@ public class MealSceneCreator implements EventHandler<MouseEvent> {
 
     MealAPIService mas = new MealAPIService("https://www.themealdb.com/api/json/v1/1/");
 
-
     String BG_COLOR = "-fx-background-color: #FFFFF0;"; // Ivory (ζαχαριιι)
-    
  
     String OLIVE_BTN = "-fx-background-color: #556B2F; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20; -fx-cursor: hand;";
     
@@ -71,12 +70,10 @@ public class MealSceneCreator implements EventHandler<MouseEvent> {
         topContainer.setAlignment(Pos.CENTER);
         topContainer.setPadding(new Insets(0, 0, 20, 0));
 
-   
         titleLbl = new Label("TheMealDB");
         titleLbl.setFont(Font.font("Verdana", FontWeight.BOLD, 28));
         titleLbl.setTextFill(Color.web("#2F4F4F")); // Dark Slate Gray 
 
-      
         topControls = new FlowPane();
         topControls.setHgap(15);
         topControls.setVgap(10);
@@ -102,13 +99,26 @@ public class MealSceneCreator implements EventHandler<MouseEvent> {
 
         randomMealBtn = new Button("Random Meal");
         randomMealBtn.setStyle(LIGHT_OLIVE_BTN);
+        
+        addToFavoritesBtn = new Button("Add To Favorites");
+        addToFavoritesBtn.setStyle(OLIVE_BTN);
+        
+        removeFromFavoritesBtn = new Button("Remove From Favorites");
+        removeFromFavoritesBtn.setStyle(OLIVE_BTN);
+        
+        addToCookedBtn = new Button("Add To Cooked");
+        addToCookedBtn.setStyle(OLIVE_BTN);
+        
+        removeFromCookedBtn = new Button("Remove From Cooked");
+        removeFromCookedBtn.setStyle(OLIVE_BTN);
 
-        topControls.getChildren().addAll(backBtn, searchLbl, paramField, searchMealBtn, searchByIngredientBtn, randomMealBtn);
+        topControls.getChildren().addAll(backBtn, searchLbl, paramField, searchMealBtn,
+        		searchByIngredientBtn, randomMealBtn, addToFavoritesBtn, removeFromFavoritesBtn,
+        		addToCookedBtn, removeFromCookedBtn);
         
         topContainer.getChildren().addAll(titleLbl, topControls);
         rootPane.setTop(topContainer);
 
-      
         mealTableView = new TableView<>();
         mealTableView.setFixedCellSize(80);
     
@@ -192,6 +202,10 @@ public class MealSceneCreator implements EventHandler<MouseEvent> {
         searchByIngredientBtn.setOnMouseClicked(this);
         searchMealBtn.setOnMouseClicked(this);
         randomMealBtn.setOnMouseClicked(this);
+        addToFavoritesBtn.setOnMouseClicked(this);
+        removeFromFavoritesBtn.setOnMouseClicked(this);
+        addToCookedBtn.setOnMouseClicked(this);
+        removeFromCookedBtn.setOnMouseClicked(this);
         showDetailsBtn.setOnMouseClicked(this);
         backBtn.setOnMouseClicked(this);
     }
@@ -220,6 +234,18 @@ public class MealSceneCreator implements EventHandler<MouseEvent> {
             } catch (MealLabAPIException e) {
                 showError("API Error", e.getMessage());
             }
+        }
+        else if (event.getSource() == addToFavoritesBtn) {
+        	System.out.println("Added to favorites test");
+        }
+        else if (event.getSource() == removeFromFavoritesBtn) {
+        	System.out.println("Removed from favorites test");
+        }
+        else if (event.getSource() == addToCookedBtn) {
+        	System.out.println("Added to cooked test");
+        }
+        else if (event.getSource() == removeFromCookedBtn) {
+        	System.out.println("Removed from cooked test");
         }
         else if (event.getSource() == showDetailsBtn) {
             MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();

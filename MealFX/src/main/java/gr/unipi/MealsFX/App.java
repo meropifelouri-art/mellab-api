@@ -13,19 +13,24 @@ import javafx.stage.Stage;
 
 
 public class App extends Application  {
-	static Scene mainScene,mealScene;
+	static Scene mainScene, mealScene, favoriteScene, cookedScene;
 	static Stage primaryStage;
 	
     @Override
     public void start(Stage primaryStage) {
     	 App.primaryStage = primaryStage;
     	
-    	
     	 MainSceneCreator mainSceneCreator = new MainSceneCreator();
          App.mainScene = mainSceneCreator.createScene();
 
          MealSceneCreator mealSceneCreator = new MealSceneCreator();
          App.mealScene = mealSceneCreator.createScene();
+         
+         FavoriteSceneCreator favoriteSceneCreator = new FavoriteSceneCreator();
+         App.favoriteScene = favoriteSceneCreator.createScene();
+         
+         CookedSceneCreator cookedSceneCreator = new CookedSceneCreator();
+         App.cookedScene = cookedSceneCreator.createScene();
 
          App.primaryStage.setTitle("MainFX Window");
          App.primaryStage.setScene(App.mainScene);

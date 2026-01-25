@@ -45,21 +45,15 @@ public class MainSceneCreator implements EventHandler<MouseEvent> {
 
 	@Override
 	public void handle(MouseEvent event) {
-		if(event.getSource()==mealsBtn) {
+		if(event.getSource() == mealsBtn) {
 			App.primaryStage.setScene(App.mealScene);
    		}
-   		 
-   			
-   			else if(event.getSource()==favoriteBtn)
-   				System.out.println("You clicked on Button Favourite");
-   		
-   			else if(event.getSource()==cookedBtn)
-   				System.out.println("You clicked on Button Cooked");
-   		
-		
+   		else if(event.getSource() == favoriteBtn) {
+   			App.primaryStage.setScene(App.favoriteScene);
+   		}
+   		else if(event.getSource() == cookedBtn) {
+   			App.primaryStage.setScene(App.cookedScene);  				
+   		}
 	}
-	
-	
-	
 	
 }
