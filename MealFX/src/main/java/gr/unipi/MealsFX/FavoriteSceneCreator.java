@@ -154,64 +154,39 @@ public class FavoriteSceneCreator extends OtherSceneCreator {
             App.primaryStage.setScene(App.mainScene);
         }
         else if (event.getSource() == removeFromFavoritesBtn) {
-        	// 1. Βρίσκουμε ποιο φαγητό είναι επιλεγμένο στον πίνακα
-            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
-            
-            if (selected != null) {
-                // 2. Το σβήνουμε από τον πίνακα (για να φύγει από τα μάτια μας)
-                mealTableView.getItems().remove(selected);
-                
-                // 3. Το σβήνουμε από το JSON αρχείο μέσω του Manager
-                MealDataManager.removeFromFavoritesById(selected.getIdMeal());
-                
-                // 4. (Προαιρετικό) Αν δεξιά βλέπαμε τις λεπτομέρειες αυτού του φαγητού, τις καθαρίζουμε
-                if (currentDisplayedMeal != null && currentDisplayedMeal.getIdMeal().equals(selected.getIdMeal())) {
-                    detailsArea.clear();
-                    mealImageView.setImage(null);
-                    currentDisplayedMeal = null;
-                }
-                
-                System.out.println("Removed from Favorites: " + selected.getStrMeal());
-            } else {
-                showError("Selection Error", "Please select a meal to remove.");
-            }
+        	removeFromFavorites();
         }
         
         else if (event.getSource() == addToCookedBtn) {
-        	// 1. Βλέπουμε τι έχει επιλέξει ο χρήστης
-            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
-            
-            if (selected != null) {
-                try {
-                    // 2. ΚΑΤΕΒΑΣΜΑ
-                    MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
-                    
-                    // 3. ΕΜΦΑΝΙΣΗ
-                    showMealDetailsInUI(details);
-                    
-                    // 4. ΑΠΟΘΗΚΕΥΣΗ
-                    MealDataManager.addToCooked(details);
-                    
-                    showInfo("Success", "Marked as Cooked!");
-                } catch (MealLabAPIException e) {
-                    showError("API Error", "Could not fetch details: " + e.getMessage());
-                }
-            } else {
-                showError("Selection Error", "Please select a meal from the table first.");
-            }
+        	super.addToCooked();
         }
 		else if (event.getSource() == showDetailsBtn) {
-            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
-            if (selected == null) {
-                showError("Selection Error", "Please select a meal from the list first!");
-                return;
+            super.showDetails();
+        }
+	}
+	
+	private void removeFromFavorites() {
+		
+		// 1. Βρίσκουμε ποιο φαγητό είναι επιλεγμένο στον πίνακα
+        MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+        
+        if (selected != null) {
+            // 2. Το σβήνουμε από τον πίνακα (για να φύγει από τα μάτια μας)
+            mealTableView.getItems().remove(selected);
+            
+            // 3. Το σβήνουμε από το JSON αρχείο μέσω του Manager
+            MealDataManager.removeFromFavoritesById(selected.getIdMeal());
+            
+            // 4. (Προαιρετικό) Αν δεξιά βλέπαμε τις λεπτομέρειες αυτού του φαγητού, τις καθαρίζουμε
+            if (currentDisplayedMeal != null && currentDisplayedMeal.getIdMeal().equals(selected.getIdMeal())) {
+                detailsArea.clear();
+                mealImageView.setImage(null);
+                currentDisplayedMeal = null;
             }
-            try {
-                MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
-                showMealDetailsInUI(details);
-            } catch (MealLabAPIException e) {
-                showError("API Error", e.getMessage());
-            }
+            
+            System.out.println("Removed from Favorites: " + selected.getStrMeal());
+        } else {
+            showError("Selection Error", "Please select a meal to remove.");
         }
 	}
 

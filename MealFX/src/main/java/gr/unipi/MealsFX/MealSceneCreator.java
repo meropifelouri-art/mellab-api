@@ -132,88 +132,20 @@ public class MealSceneCreator extends OtherSceneCreator {
             performSearch(false);
         }
         else if (event.getSource() == randomMealBtn) {
-            try {
-                MealDetails randomMeal = mas.getRandomMealDetails();
-                MealInfo info = new MealInfo(
-                    randomMeal.getIdMeal(), 
-                    randomMeal.getStrMeal(), 
-                    randomMeal.getStrMealThumb()
-                );
-
-          
-                mealTableView.getItems().clear();
-                
-              
-                mealTableView.getItems().add(info);
-                showMealDetailsInUI(randomMeal);
-
-            } catch (MealLabAPIException e) {
-                showError("API Error", e.getMessage());
-            }
-        
+            showRandomMeal();        
         }
      // --- ΕΔΩ ΕΙΝΑΙ Η ΑΛΛΑΓΗ ΓΙΑ TA FAVORITES ---
         else if (event.getSource() == addToFavoritesBtn) {
-            // 1. Βλέπουμε τι έχει επιλέξει ο χρήστης στον πίνακα
-            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
-            
-            if (selected != null) {
-                try {
-                    // 2. ΚΑΤΕΒΑΣΜΑ: Φέρνουμε τα πλήρη στοιχεία από το API τώρα!
-                    MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
-                    
-                    // 3. ΕΜΦΑΝΙΣΗ: Τα δείχνουμε και δεξιά (καλό UX)
-                    showMealDetailsInUI(details);
-                    
-                    // 4. ΑΠΟΘΗΚΕΥΣΗ: Στέλνουμε στον Manager
-                    MealDataManager.addToFavorites(details);
-                    
-                    showInfo("Success", "Added to Favorites!");
-                } catch (MealLabAPIException e) {
-                    showError("API Error", "Could not fetch details: " + e.getMessage());
-                }
-            } else {
-                showError("Selection Error", "Please select a meal from the table first.");
-            }
+            super.addToFavorites();
         }
         // --- ΕΔΩ ΕΙΝΑΙ Η ΑΛΛΑΓΗ ΓΙΑ TA COOKED ---
         else if (event.getSource() == addToCookedBtn) {
-            // 1. Βλέπουμε τι έχει επιλέξει ο χρήστης
-            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
-            
-            if (selected != null) {
-                try {
-                    // 2. ΚΑΤΕΒΑΣΜΑ
-                    MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
-                    
-                    // 3. ΕΜΦΑΝΙΣΗ
-                    showMealDetailsInUI(details);
-                    
-                    // 4. ΑΠΟΘΗΚΕΥΣΗ
-                    MealDataManager.addToCooked(details);
-                    
-                    showInfo("Success", "Marked as Cooked!");
-                } catch (MealLabAPIException e) {
-                    showError("API Error", "Could not fetch details: " + e.getMessage());
-                }
-            } else {
-                showError("Selection Error", "Please select a meal from the table first.");
-            }
+            super.addToCooked();
         }
         // -------------------------------------------
         
         else if (event.getSource() == showDetailsBtn) {
-            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
-            if (selected == null) {
-                showError("Selection Error", "Please select a meal from the list first!");
-                return;
-            }
-            try {
-                MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
-                showMealDetailsInUI(details);
-            } catch (MealLabAPIException e) {
-                showError("API Error", e.getMessage());
-            }
+            super.showDetails();
         }
     }
 
@@ -237,6 +169,28 @@ public class MealSceneCreator extends OtherSceneCreator {
             } else {
                 mealTableView.getItems().addAll(results);
             }
+        } catch (MealLabAPIException e) {
+            showError("API Error", e.getMessage());
+        }
+    }
+    
+    private void showRandomMeal() {
+    	
+    	try {
+            MealDetails randomMeal = mas.getRandomMealDetails();
+            MealInfo info = new MealInfo(
+                randomMeal.getIdMeal(), 
+                randomMeal.getStrMeal(), 
+                randomMeal.getStrMealThumb()
+            );
+
+      
+            mealTableView.getItems().clear();
+            
+          
+            mealTableView.getItems().add(info);
+            showMealDetailsInUI(randomMeal);
+
         } catch (MealLabAPIException e) {
             showError("API Error", e.getMessage());
         }

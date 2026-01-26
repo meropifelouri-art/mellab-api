@@ -1,5 +1,6 @@
 package gr.unipi.MealsFX;
 
+import gr.unipi.meallab.exception.MealLabAPIException;
 import gr.unipi.meallab.model1.MealDetails;
 import gr.unipi.meallab.model1.MealInfo;
 import gr.unipi.meallab.services.MealAPIService;
@@ -145,6 +146,7 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
     }
 	
 	protected void showMealDetailsInUI(MealDetails m) {
+		
 		try {
 			this.currentDisplayedMeal = m;
             if (m.getStrMealThumb() != null && !m.getStrMealThumb().isEmpty()) {
@@ -171,6 +173,71 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
 
         detailsArea.setText(sb.toString());
         detailsArea.setScrollTop(0);
+	}
+	
+	protected void addToFavorites() {
+		
+		// 1. Βλέπουμε τι έχει επιλέξει ο χρήστης στον πίνακα
+        MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+        
+        if (selected != null) {
+            try {
+                // 2. ΚΑΤΕΒΑΣΜΑ: Φέρνουμε τα πλήρη στοιχεία από το API τώρα!
+                MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
+                
+                // 3. ΕΜΦΑΝΙΣΗ: Τα δείχνουμε και δεξιά (καλό UX)
+                showMealDetailsInUI(details);
+                
+                // 4. ΑΠΟΘΗΚΕΥΣΗ: Στέλνουμε στον Manager
+                MealDataManager.addToFavorites(details);
+                
+                showInfo("Success", "Added to Favorites!");
+            } catch (MealLabAPIException e) {
+                showError("API Error", "Could not fetch details: " + e.getMessage());
+            }
+        } else {
+            showError("Selection Error", "Please select a meal from the table first.");
+        }
+	}
+	
+	protected void addToCooked() {
+		
+		// 1. Βλέπουμε τι έχει επιλέξει ο χρήστης
+        MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+        
+        if (selected != null) {
+            try {
+                // 2. ΚΑΤΕΒΑΣΜΑ
+                MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
+                
+                // 3. ΕΜΦΑΝΙΣΗ
+                showMealDetailsInUI(details);
+                
+                // 4. ΑΠΟΘΗΚΕΥΣΗ
+                MealDataManager.addToCooked(details);
+                
+                showInfo("Success", "Marked as Cooked!");
+            } catch (MealLabAPIException e) {
+                showError("API Error", "Could not fetch details: " + e.getMessage());
+            }
+        } else {
+            showError("Selection Error", "Please select a meal from the table first.");
+        }
+	}
+	
+	protected void showDetails() {
+		
+		MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+        if (selected == null) {
+            showError("Selection Error", "Please select a meal from the list first!");
+            return;
+        }
+        try {
+            MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
+            showMealDetailsInUI(details);
+        } catch (MealLabAPIException e) {
+            showError("API Error", e.getMessage());
+        }
 	}
 	
 	protected void showError(String title, String content) {

@@ -74,78 +74,8 @@ public class CookedSceneCreator extends OtherSceneCreator {
         showDetailsBtn.setOnMouseClicked(this);
         backBtn.setOnMouseClicked(this);
     }
-
-	@Override
-	public void handle(MouseEvent event) {
-		
-		if (event.getSource() == backBtn) {
-            App.primaryStage.setTitle("Meal Lab Main");
-            App.primaryStage.setScene(App.mainScene);
-        }
-		else if (event.getSource() == addToFavoritesBtn) {
-			// 1. Βλέπουμε τι έχει επιλέξει ο χρήστης στον πίνακα
-            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
-            
-            if (selected != null) {
-                try {
-                    // 2. ΚΑΤΕΒΑΣΜΑ: Φέρνουμε τα πλήρη στοιχεία από το API τώρα!
-                    MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
-                    
-                    // 3. ΕΜΦΑΝΙΣΗ: Τα δείχνουμε και δεξιά (καλό UX)
-                    showMealDetailsInUI(details);
-                    
-                    // 4. ΑΠΟΘΗΚΕΥΣΗ: Στέλνουμε στον Manager
-                    MealDataManager.addToFavorites(details);
-                    
-                    showInfo("Success", "Added to Favorites!");
-                } catch (MealLabAPIException e) {
-                    showError("API Error", "Could not fetch details: " + e.getMessage());
-                }
-            } else {
-                showError("Selection Error", "Please select a meal from the table first.");
-            }
-		}
-      
-        else if (event.getSource() == removeFromCookedBtn) {
-        	// 1. Βρίσκουμε ποιο φαγητό είναι επιλεγμένο
-            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
-            
-            if (selected != null) {
-                // 2. Αφαίρεση από τον πίνακα
-                mealTableView.getItems().remove(selected);
-                
-                // 3. Αφαίρεση από το JSON αρχείο
-                MealDataManager.removeFromCookedById(selected.getIdMeal());
-                
-                // 4. Καθαρισμός λεπτομερειών αν χρειάζεται
-                if (currentDisplayedMeal != null && currentDisplayedMeal.getIdMeal().equals(selected.getIdMeal())) {
-                    detailsArea.clear();
-                    mealImageView.setImage(null);
-                    currentDisplayedMeal = null;
-                }
-                
-                System.out.println("Removed from Cooked: " + selected.getStrMeal());
-            } else {
-                showError("Selection Error", "Please select a meal to remove.");
-            }
-        }
-        
-		else if (event.getSource() == showDetailsBtn) {
-            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
-            if (selected == null) {
-                showError("Selection Error", "Please select a meal from the list first!");
-                return;
-            }
-            try {
-                MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
-                showMealDetailsInUI(details);
-            } catch (MealLabAPIException e) {
-                showError("API Error", e.getMessage());
-            }
-        }
-	}
-
-	@Override
+    
+    @Override
 	protected void createTopContainer(String title) {
 		
 		topContainer = new VBox(15);
@@ -173,6 +103,51 @@ public class CookedSceneCreator extends OtherSceneCreator {
         topControls.getChildren().addAll(backBtn, addToFavoritesBtn, removeFromCookedBtn);
         
         topContainer.getChildren().addAll(titleLbl, topControls);
+	}
+
+	@Override
+	public void handle(MouseEvent event) {
+		
+		if (event.getSource() == backBtn) {
+            App.primaryStage.setTitle("Meal Lab Main");
+            App.primaryStage.setScene(App.mainScene);
+        }
+		else if (event.getSource() == addToFavoritesBtn) {
+			super.addToFavorites();
+		}
+      
+        else if (event.getSource() == removeFromCookedBtn) {
+        	removeFromCooked();
+        }
+        
+		else if (event.getSource() == showDetailsBtn) {
+            super.showDetails();
+        }
+	}
+	
+	private void removeFromCooked() {
+		
+		// 1. Βρίσκουμε ποιο φαγητό είναι επιλεγμένο
+        MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+        
+        if (selected != null) {
+            // 2. Αφαίρεση από τον πίνακα
+            mealTableView.getItems().remove(selected);
+            
+            // 3. Αφαίρεση από το JSON αρχείο
+            MealDataManager.removeFromCookedById(selected.getIdMeal());
+            
+            // 4. Καθαρισμός λεπτομερειών αν χρειάζεται
+            if (currentDisplayedMeal != null && currentDisplayedMeal.getIdMeal().equals(selected.getIdMeal())) {
+                detailsArea.clear();
+                mealImageView.setImage(null);
+                currentDisplayedMeal = null;
+            }
+            
+            System.out.println("Removed from Cooked: " + selected.getStrMeal());
+        } else {
+            showError("Selection Error", "Please select a meal to remove.");
+        }
 	}
 
 }
