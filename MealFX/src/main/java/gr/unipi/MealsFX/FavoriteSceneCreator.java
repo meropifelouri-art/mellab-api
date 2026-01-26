@@ -178,7 +178,27 @@ public class FavoriteSceneCreator extends OtherSceneCreator {
         }
         
         else if (event.getSource() == addToCookedBtn) {
-        	System.out.println("Added to cooked test");
+        	// 1. Βλέπουμε τι έχει επιλέξει ο χρήστης
+            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+            
+            if (selected != null) {
+                try {
+                    // 2. ΚΑΤΕΒΑΣΜΑ
+                    MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
+                    
+                    // 3. ΕΜΦΑΝΙΣΗ
+                    showMealDetailsInUI(details);
+                    
+                    // 4. ΑΠΟΘΗΚΕΥΣΗ
+                    MealDataManager.addToCooked(details);
+                    
+                    showInfo("Success", "Marked as Cooked!");
+                } catch (MealLabAPIException e) {
+                    showError("API Error", "Could not fetch details: " + e.getMessage());
+                }
+            } else {
+                showError("Selection Error", "Please select a meal from the table first.");
+            }
         }
 		else if (event.getSource() == showDetailsBtn) {
             MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();

@@ -241,12 +241,4 @@ public class MealSceneCreator extends OtherSceneCreator {
             showError("API Error", e.getMessage());
         }
     }
-    
-    private void showInfo(String title, String content) {
-        Alert a = new Alert(AlertType.INFORMATION);
-        a.setTitle(title);
-        a.setHeaderText(null);
-        a.setContentText(content);
-        a.show();
-    }
 }

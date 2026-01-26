@@ -180,4 +180,12 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         a.setContentText(content);
         a.show();
     }
+	
+	protected void showInfo(String title, String content) {
+        Alert a = new Alert(AlertType.INFORMATION);
+        a.setTitle(title);
+        a.setHeaderText(null);
+        a.setContentText(content);
+        a.show();
+    }
 }
