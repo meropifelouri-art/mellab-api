@@ -33,6 +33,12 @@ public class MealDetails {
         this.ingredientsWithMeasures = buildIngredientsWithMeasures(m);   
     }
 
+    /*
+     * Creates list with ingredients with their corresponding measures.
+     * Ignores empty ingredients Strings or null.
+     * If measures Strings are empty or null only add the ingredient,
+     * otherwise add both.
+     * */
     private List<String> buildIngredientsWithMeasures(Meals m) {
         List<String> list = new ArrayList<>();   
 
