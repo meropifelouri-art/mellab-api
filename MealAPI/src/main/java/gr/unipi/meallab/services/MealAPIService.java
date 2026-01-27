@@ -23,32 +23,50 @@ import gr.unipi.meallab.exception.MealLabAPIException;
 import gr.unipi.meallab.model.themealdb.Meals;
 import gr.unipi.meallab.model.themealdb.MealsResult;
 
+/**
+ * The meallab-api service (MealAPIService class) offers a library with various
+ * methods for the user to communicate with the TheMealDB API.
+ */
 public class MealAPIService {
 	
 	private final String API_URL; // : https://www.themealdb.com/api/json/v1/1/
 	
 	
 	
-	public MealAPIService(String aPI_URL) {
-		 this.API_URL = aPI_URL;
+	public MealAPIService(String API_URL) {
+		 this.API_URL = API_URL;
 		
 	}
 
-	// Search by name -- https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata
+	/**
+	 * Search by name -- https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata
+	 * 
+	 * @param name the name of the meal to search
+	 * @return list of meal information
+	 */
 	public List<MealInfo> searchByName(String name) throws MealLabAPIException {
-	    List<MealInfo> mealInfoList = new java.util.ArrayList<>();
+		
+	    List<MealInfo> mealInfoList = new ArrayList<>();
 
 	    try {
 	        URIBuilder uriBuilder = new URIBuilder(API_URL + "search.php")
 	                .addParameter("s", name);
 
+	        // Κατασκευάζεται ένα URI object μέσω του URIBuilder
 	        URI uri = uriBuilder.build();
 
+	        // Κατασκευάζεται ένα HTTP get request
 	        HttpGet getRequest = new HttpGet(uri);
+	        
+	        // Κατασκευάζεται ο HTTP client (κάτι σαν το Postman)
 	        CloseableHttpClient httpclient = HttpClients.createDefault();
 
+	        // Μέσω του HTTP client, στέλνεται το get request στο TheMealDB API
+	        // και λαμβάνεται το αντίστοιχο response
 	        CloseableHttpResponse response = httpclient.execute(getRequest);
 
+	        // Από το response λαμβάνεται το body (το περιεχόμενο) του
+	        // ως stream δεδομένων
 	        HttpEntity entity = response.getEntity();
 
 	        ObjectMapper mapper = new ObjectMapper();
@@ -58,6 +76,8 @@ public class MealAPIService {
 	                    + response.getStatusLine().getStatusCode());
 	        }
 
+	        // Εδώ τοποθετείται το body του server response μαζί με την κλάση POJO
+	        // και δημιουργείται ένα object του server response από την κλάση POJO
 	        MealsResult generatedMealsResultObject = mapper.readValue(entity.getContent(), MealsResult.class);
 
 	        // Αν δεν βρεθεί τίποτα, το TheMealDB γυρνάει meals = null
@@ -85,8 +105,14 @@ public class MealAPIService {
 	    return mealInfoList;
 	}
 
-	// Search by ingredient -- https://www.themealdb.com/api/json/v1/1/filter.php?i=Chicken
+	/**
+	 * Search by ingredient -- https://www.themealdb.com/api/json/v1/1/filter.php?i=Chicken
+	 * 
+	 * @param ingredient an ingredient to filter the meals with
+	 * @return list of meal information
+	 */
 	public List<MealInfo> searchByIngredient(String ingredient) throws MealLabAPIException {
+		
 	    List<MealInfo> mealInfoList = new ArrayList<>();
 
 	    try {

@@ -4,6 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 import gr.unipi.meallab.model.themealdb.Meals;
 
+/**
+ * MealDetails class keeps only the useful details of a meal to use them in the application.
+ * 
+ * (Used to show the details in the right pane.
+ * Used to save the meal in the favorites and cooked.)
+ */
 public class MealDetails {
 
     // Αφαιρέσαμε το 'final' για να μπορούμε να τα αλλάξουμε (απαραίτητο για το JSON/CSV)
@@ -14,6 +20,9 @@ public class MealDetails {
     private String strCategory;
     private String strArea;
 
+    /**
+     * Keeps the ingredients with their measures as one of the meal details.
+     */
     private List<String> ingredientsWithMeasures;
 
     // --- 1. Ο ΚΕΝΟΣ CONSTRUCTOR (ΑΠΑΡΑΙΤΗΤΟΣ ΓΙΑ ΤΟ JSON) ---
@@ -33,12 +42,18 @@ public class MealDetails {
         this.ingredientsWithMeasures = buildIngredientsWithMeasures(m);   
     }
 
-    /*
+    /**
      * Creates list with ingredients with their corresponding measures.
+     * 
      * Ignores empty ingredients Strings or null.
      * If measures Strings are empty or null only add the ingredient,
      * otherwise add both.
-     * */
+     * 
+     * (Used in showMealDetailsInUI())
+     * 
+     * @param m the meal to show in details
+     * @return the list of ingredients and their measures
+     */
     private List<String> buildIngredientsWithMeasures(Meals m) {
         List<String> list = new ArrayList<>();   
 
@@ -56,6 +71,7 @@ public class MealDetails {
             m.getStrMeasure16(), m.getStrMeasure17(), m.getStrMeasure18(), m.getStrMeasure19(), m.getStrMeasure20()
         };
 
+        // Fill 'list' with ingredients and their corresponding measures
         for (int i = 0; i < ingredients.length; i++) { 
             String ing = ingredients[i];
             if (ing == null || ing.trim().equals("")) { 
