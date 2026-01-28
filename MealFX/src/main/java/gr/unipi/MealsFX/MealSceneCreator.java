@@ -89,7 +89,7 @@ public class MealSceneCreator extends OtherSceneCreator {
     	
         searchLbl = new Label("Search:");
         searchLbl.setFont(Font.font("Arial", FontWeight.BOLD, 14));
-        searchLbl.setStyle("-fx -text -fill :#556B2F;");
+        searchLbl.setStyle("-fx-text-fill :#556B2F;");
         
         paramField = new TextField();
         paramField.setPromptText("e.g. Avocado");
