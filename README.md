@@ -61,7 +61,7 @@ The project includes automated Unit Tests to ensure reliability.
 
 ## 👥 Contributors
 
-* **Konstantinos Filopoulos** - *Backend, API Logic & Testing*
-* **Meropi Felouri** - *Frontend (JavaFX), UI Design & Persistence*
+* **Konstantinos Filopoulos** 🧑🏻‍💻
+* **Meropi Felouri** 👩🏼‍💻
 
 **University of Piraeus** | Department of Digital Systems | 2025-2026
