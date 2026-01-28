@@ -15,14 +15,14 @@ public class MealDataManager {
     private static List<MealDetails> favoriteList = new ArrayList<>();
     private static List<MealDetails> cookedList = new ArrayList<>();
     
-    private static final String FAV_FILE = "favorites.json";
-    private static final String COOKED_FILE = "cooked.json";
+    private static String favFile = "favorites.json";
+    private static String cookedFile = "cooked.json";
     private static final ObjectMapper mapper = new ObjectMapper(); // Ο "μεταφραστής" JSON
 
     // --- ΦΟΡΤΩΣΗ (LOAD) ---
     public static void loadData() {
-        favoriteList = loadList(FAV_FILE);
-        cookedList = loadList(COOKED_FILE);
+        favoriteList = loadList(favFile);
+        cookedList = loadList(cookedFile);
         System.out.println("Loaded: Favs=" + favoriteList.size() + ", Cooked=" + cookedList.size());
     }
 
@@ -43,8 +43,8 @@ public class MealDataManager {
     private static void saveData() {
         try {
             // Γράφει κατευθείαν τα αντικείμενα σε JSON
-            mapper.writeValue(new File(FAV_FILE), favoriteList);
-            mapper.writeValue(new File(COOKED_FILE), cookedList);
+            mapper.writeValue(new File(favFile), favoriteList);
+            mapper.writeValue(new File(cookedFile), cookedList);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -81,5 +81,20 @@ public class MealDataManager {
          if (cookedList.removeIf(m -> m.getIdMeal().equals(id))) {
             saveData();
         }
+    }
+    
+    // Used only for testing
+    // ------------------------
+    public static void setFavFile(String filename) {
+    	favFile = filename;
+    }
+    
+    public static void setCookedFile(String filename) {
+    	cookedFile = filename;
+    }
+    
+    public static void resetFilesToDefault() {
+    	favFile = "favorites.json";
+    	cookedFile = "cooked.json";
     }
 }
