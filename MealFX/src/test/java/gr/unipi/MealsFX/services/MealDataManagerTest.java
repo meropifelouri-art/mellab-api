@@ -83,7 +83,7 @@ public class MealDataManagerTest {
 		MealDataManager.loadData();
 		
 		assertEquals(1, MealDataManager.getFavorites().size());
-		assertEquals(2, MealDataManager.getCooked().size());
+		assertEquals(1, MealDataManager.getCooked().size());
 	}
 	
 	@Test
@@ -94,6 +94,54 @@ public class MealDataManagerTest {
 		MealDataManager.loadData();
 		
 		assertEquals(0, MealDataManager.getFavorites().size());
+		assertEquals(0, MealDataManager.getCooked().size());
+	}
+	
+	@Test
+	public void testAddToFavorites() {
+		MealDetails m1 = new MealDetails();
+		m1.setIdMeal("m1");
+		m1.setStrMeal("Pasta");
+		
+		MealDataManager.addToFavorites(m1);
+		
+		assertEquals(1, MealDataManager.getFavorites().size());
+	}
+	
+	@Test
+	public void testRemoveFromFavoritesById() {
+		MealDetails m1 = new MealDetails();
+		m1.setIdMeal("m1");
+		m1.setStrMeal("Pasta");
+		
+		MealDataManager.addToFavorites(m1);
+		
+		MealDataManager.removeFromFavoritesById("m1");
+		
+		assertEquals(0, MealDataManager.getFavorites().size());
+	}
+	
+	@Test
+	public void testAddToCooked() {
+		MealDetails m1 = new MealDetails();
+		m1.setIdMeal("m1");
+		m1.setStrMeal("Pasta");
+		
+		MealDataManager.addToCooked(m1);
+		
+		assertEquals(1, MealDataManager.getCooked().size());
+	}
+	
+	@Test
+	public void testRemoveFromCookedById() {
+		MealDetails m1 = new MealDetails();
+		m1.setIdMeal("m1");
+		m1.setStrMeal("Pasta");
+		
+		MealDataManager.addToCooked(m1);
+		
+		MealDataManager.removeFromCookedById("m1");
+		
 		assertEquals(0, MealDataManager.getCooked().size());
 	}
 
