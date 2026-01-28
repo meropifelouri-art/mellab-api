@@ -11,7 +11,11 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
-
+/**
+ * The main App class that extends the JavaFX Application class. When it starts,
+ * it creates and keeps the primary stage and the scenes of the application.
+ * After this, the scenes are added accordingly.
+ */
 public class App extends Application  {
 	static Scene mainScene, mealScene, favoriteScene, cookedScene;
 	static Stage primaryStage;
@@ -20,7 +24,9 @@ public class App extends Application  {
     public void start(Stage primaryStage) {
     	 App.primaryStage = primaryStage;
     	 
-    	 MealDataManager.loadData();
+    	 MealDataManager.loadData(); // Loads the favorites and cooked from their files
+    	 
+    	 // Using their scene creators, the scenes are created
     	 
     	 MainSceneCreator mainSceneCreator = new MainSceneCreator();
          App.mainScene = mainSceneCreator.createScene();

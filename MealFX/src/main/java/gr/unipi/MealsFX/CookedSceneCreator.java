@@ -32,6 +32,12 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.util.Callback;
 
+/**
+ * The CookedSceneCreator class is a scene creator which creates and handles the cookies
+ * scene. It keeps the addToFavoritesBtn field and inherits the showDetailsBtn,
+ * the backBtn, the removeFromFavoritesBtn and the removeFromCookedBtn fields from
+ * the OtherSceneCreator.
+ */
 public class CookedSceneCreator extends OtherSceneCreator {
 	
     Button addToFavoritesBtn;
@@ -48,7 +54,7 @@ public class CookedSceneCreator extends OtherSceneCreator {
         
         createMealTableView();
         rootPane.setCenter(mealTableView);
-     // --- ΤΟ ΚΟΜΜΑΤΙ ΠΟΥ ΕΛΕΙΠΕ ΓΙΑ ΤΑ COOKED ---
+        // --- ΤΟ ΚΟΜΜΑΤΙ ΠΟΥ ΕΛΕΙΠΕ ΓΙΑ ΤΑ COOKED ---
         mealTableView.getItems().clear();
         
         // 1. Παίρνουμε τη λίστα Cooked από τον Manager
