@@ -119,6 +119,11 @@ public class MealDataManagerTest {
 		MealDataManager.removeFromFavoritesById("m1");
 		
 		assertEquals(0, MealDataManager.getFavorites().size());
+		assertFalse(
+			MealDataManager.getFavorites()
+			.stream()
+			.anyMatch(m -> "m1".equals(m.getIdMeal()))
+		);
 	}
 	
 	@Test
@@ -143,6 +148,11 @@ public class MealDataManagerTest {
 		MealDataManager.removeFromCookedById("m1");
 		
 		assertEquals(0, MealDataManager.getCooked().size());
+		assertFalse(
+				MealDataManager.getCooked()
+				.stream()
+				.anyMatch(m -> "m1".equals(m.getIdMeal()))
+			);
 	}
 
 }
