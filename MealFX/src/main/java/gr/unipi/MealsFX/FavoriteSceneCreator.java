@@ -32,48 +32,55 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.util.Callback;
 
+/**
+ * The FavoriteSceneCreator class is a scene creator which creates and handles the favorites
+ * scene. It keeps the addToCookedBtn field and inherits the showDetailsBtn,
+ * the backBtn, the removeFromFavoritesBtn and the removeFromCookedBtn fields from
+ * the OtherSceneCreator class. It also inherits many more fields and methods from the
+ * OtherSceneCreator class and implements the EventHandler<MouseEvent> interface.
+ */
 public class FavoriteSceneCreator extends OtherSceneCreator {
 	
     Button addToCookedBtn;
 
+    /**
+     * The FavoriteSceneCreator constructor creates the Favorites scene.
+     */
     public FavoriteSceneCreator() {
     	
-    	
-    	
-
-       
-        
-        
-      
+    	/* Inside the rootPane BorderPane there is the top container, the meals
+         * table and the meal details box */
         rootPane = new BorderPane();
     	rootPane.setPadding(new Insets(20));
     	rootPane.setStyle(BG_COLOR);
-  	    createTopContainer("Favorite - TheMealDB");
-    	
+  	    
+    	// -------------------------------------------
+        // --- Top (Top Container) ---
+    	createTopContainer("Favorite - TheMealDB");
         rootPane.setTop(topContainer);
         
+        // -------------------------------------------
+        // --- Center (Meals Table) ---
         createMealTableView();
         
-        // --- ΠΡΟΣΘΗΚΗ: ΓΕΜΙΣΜΑ ΠΙΝΑΚΑ ---
-        // 1. Καθαρίζουμε τον πίνακα για σιγουριά
+        // --- Fill Table ---
+        // 1. Before we add meals in the table, we clear it
         mealTableView.getItems().clear();
         
-        // 2. Παίρνουμε τη λίστα από την "Αποθήκη" (MealDataManager)
+        // 2. We take the Favorites list from the Manager (MealDataManager class)
         List<MealDetails> favs = MealDataManager.getFavorites();
         
-        // 3. Debugging: Τυπώνουμε στην κονσόλα για να δούμε αν έχει δεδομένα
         System.out.println("Loading Favorites... Found: " + favs.size());
-
-        // 4. Μετατρέπουμε κάθε MealDetails σε MealInfo και το βάζουμε στον πίνακα
+        
+        // 3. We convert every MealDetails object to MealInfo object
+        //    and we fill it in the table
         for (MealDetails m : favs) {
-            MealInfo info = new MealInfo(m.getIdMeal(), m.getStrMeal(), m.getStrMealThumb());
+            MealInfo info = new MealInfo(
+            	m.getIdMeal(), m.getStrMeal(), m.getStrMealThumb()
+            );
             mealTableView.getItems().add(info);
         }
         // --------------------------------
-        
-        
-        
-        
         
         rootPane.setCenter(mealTableView);
         
@@ -82,20 +89,23 @@ public class FavoriteSceneCreator extends OtherSceneCreator {
         rootPane.setRight(detailsBox);
 
         // Events
-        /*
-         * *** Den xreiazontai ***
-        
-        searchByIngredientBtn.setOnMouseClicked(this);
-        searchMealBtn.setOnMouseClicked(this);
-        randomMealBtn.setOnMouseClicked(this);
-        */
         removeFromFavoritesBtn.setOnMouseClicked(this);
         addToCookedBtn.setOnMouseClicked(this);
         showDetailsBtn.setOnMouseClicked(this);
         backBtn.setOnMouseClicked(this);
     }
     
+    /**
+     * The createTopContainer method builds the top container. This time it only
+     * contains some buttons and the back button. There is no search field.
+     * 
+     * @param title the text to show as a title on the top of the scene
+     */
+    @Override
     protected void createTopContainer(String title) {
+    	
+    	// We create the topContainer with the topControls inside of it
+    	// We add buttons inside of the topControls FlowPane
     	
     	topContainer = new VBox(15);
     	topContainer.setAlignment(Pos.CENTER);
@@ -112,28 +122,6 @@ public class FavoriteSceneCreator extends OtherSceneCreator {
         
         backBtn = new Button("<- Back");
         backBtn.setStyle(GRAY_GREEN_BTN);
-
-        /*
-         * *** Den xreiazontai ***
-        
-        searchLbl = new Label("Search:");
-        searchLbl.setFont(Font.font("Arial", FontWeight.BOLD, 14));
-        searchLbl.setStyle("-fx -text -fill :#556B2F;");
-        
-        paramField = new TextField();
-        paramField.setPromptText("e.g. Avocado");
-        paramField.setPrefWidth(220);
-        paramField.setStyle(TEXT_FIELD_STYLE);
-
-        searchByIngredientBtn = new Button("By Ingredient");
-        searchByIngredientBtn.setStyle(OLIVE_BTN);
-
-        searchMealBtn = new Button("By Name");
-        searchMealBtn.setStyle(OLIVE_BTN);
-
-        randomMealBtn = new Button("Random Meal");
-        randomMealBtn.setStyle(LIGHT_OLIVE_BTN);
-        */
         
         removeFromFavoritesBtn = new Button("Remove From Favorites");
         removeFromFavoritesBtn.setStyle(OLIVE_BTN);
@@ -150,7 +138,8 @@ public class FavoriteSceneCreator extends OtherSceneCreator {
 	public void handle(MouseEvent event) {
 		
 		if (event.getSource() == backBtn) {
-            App.primaryStage.setTitle("Meal Lab Main");
+			// Change scene back to Main Scene
+			App.primaryStage.setTitle("Meal Lab Main");
             App.primaryStage.setScene(App.mainScene);
         }
         else if (event.getSource() == removeFromFavoritesBtn) {
@@ -167,17 +156,17 @@ public class FavoriteSceneCreator extends OtherSceneCreator {
 	
 	private void removeFromFavorites() {
 		
-		// 1. Βρίσκουμε ποιο φαγητό είναι επιλεγμένο στον πίνακα
+		// 1. We find which meal was selected in the table
         MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
         
         if (selected != null) {
-            // 2. Το σβήνουμε από τον πίνακα (για να φύγει από τα μάτια μας)
+        	// 2. Remove from table
             mealTableView.getItems().remove(selected);
             
-            // 3. Το σβήνουμε από το JSON αρχείο μέσω του Manager
+            // 3. Remove from the JSON file
             MealDataManager.removeFromFavoritesById(selected.getIdMeal());
             
-            // 4. (Προαιρετικό) Αν δεξιά βλέπαμε τις λεπτομέρειες αυτού του φαγητού, τις καθαρίζουμε
+            // 4. Clear details if needed
             if (currentDisplayedMeal != null && currentDisplayedMeal.getIdMeal().equals(selected.getIdMeal())) {
                 detailsArea.clear();
                 mealImageView.setImage(null);

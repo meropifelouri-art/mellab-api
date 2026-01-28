@@ -36,41 +36,54 @@ import javafx.util.Callback;
  * The CookedSceneCreator class is a scene creator which creates and handles the cookies
  * scene. It keeps the addToFavoritesBtn field and inherits the showDetailsBtn,
  * the backBtn, the removeFromFavoritesBtn and the removeFromCookedBtn fields from
- * the OtherSceneCreator.
+ * the OtherSceneCreator class. It also inherits many more fields and methods from the
+ * OtherSceneCreator class and implements the EventHandler<MouseEvent> interface.
  */
 public class CookedSceneCreator extends OtherSceneCreator {
 	
     Button addToFavoritesBtn;
 
+    /**
+     * The CookedSceneCreator constructor creates the Cooked scene.
+     */
     public CookedSceneCreator() {
     	
-        
+        /* Inside the rootPane BorderPane there is the top container, the meals
+         * table and the meal details box */
     	rootPane = new BorderPane();
     	rootPane.setPadding(new Insets(20));
     	rootPane.setStyle(BG_COLOR);
     	
+    	// -------------------------------------------
+        // --- Top (Top Container) ---
     	createTopContainer("Cooked - TheMealDB");
         rootPane.setTop(topContainer);
         
+        // -------------------------------------------
+        // --- Center (Meals Table) ---
         createMealTableView();
-        rootPane.setCenter(mealTableView);
-        // --- ΤΟ ΚΟΜΜΑΤΙ ΠΟΥ ΕΛΕΙΠΕ ΓΙΑ ΤΑ COOKED ---
+        
+        // --- Fill Table ---
+        // 1. Before we add meals in the table, we clear it
         mealTableView.getItems().clear();
         
-        // 1. Παίρνουμε τη λίστα Cooked από τον Manager
-        java.util.List<gr.unipi.meallab.model1.MealDetails> cookedList = MealDataManager.getCooked();
+        // 2. We take the Cooked list from the Manager (MealDataManager class)
+        List<MealDetails> cookedList = MealDataManager.getCooked();
         
-        System.out.println("DEBUG: Cooked list size: " + cookedList.size()); // Για να το δεις στην κονσόλα
+        System.out.println("DEBUG: Cooked list size: " + cookedList.size());
         
-        // 2. Γεμίζουμε τον πίνακα
-        for (gr.unipi.meallab.model1.MealDetails m : cookedList) {
-            gr.unipi.meallab.model1.MealInfo info = new gr.unipi.meallab.model1.MealInfo(
+        // 3. We fill up the table with the Cooked list from the Manager
+        for (MealDetails m : cookedList) {
+            MealInfo info = new MealInfo(
                 m.getIdMeal(), m.getStrMeal(), m.getStrMealThumb()
             );
             mealTableView.getItems().add(info);
         }
+        
+        rootPane.setCenter(mealTableView);
+        
         // -------------------------------------------
-        // --- Right (Details) ---
+        // --- Right (Meal Details) ---
         createDetailsBox();
         rootPane.setRight(detailsBox);
 
@@ -81,9 +94,18 @@ public class CookedSceneCreator extends OtherSceneCreator {
         backBtn.setOnMouseClicked(this);
     }
     
+    /**
+     * The createTopContainer method builds the top container. This time it only
+     * contains some buttons and the back button. There is no search field.
+     * 
+     * @param title the text to show as a title on the top of the scene
+     */
     @Override
 	protected void createTopContainer(String title) {
 		
+    	// We create the topContainer with the topControls inside of it
+    	// We add buttons inside of the topControls FlowPane
+    	
 		topContainer = new VBox(15);
     	topContainer.setAlignment(Pos.CENTER);
     	topContainer.setPadding(new Insets(0, 0, 20, 0));
@@ -115,6 +137,7 @@ public class CookedSceneCreator extends OtherSceneCreator {
 	public void handle(MouseEvent event) {
 		
 		if (event.getSource() == backBtn) {
+			// Change scene back to Main Scene
             App.primaryStage.setTitle("Meal Lab Main");
             App.primaryStage.setScene(App.mainScene);
         }
@@ -133,17 +156,17 @@ public class CookedSceneCreator extends OtherSceneCreator {
 	
 	private void removeFromCooked() {
 		
-		// 1. Βρίσκουμε ποιο φαγητό είναι επιλεγμένο
+		// 1. We find which meal was selected in the table
         MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
         
         if (selected != null) {
-            // 2. Αφαίρεση από τον πίνακα
+            // 2. Remove from table
             mealTableView.getItems().remove(selected);
             
-            // 3. Αφαίρεση από το JSON αρχείο
+            // 3. Remove from the JSON file
             MealDataManager.removeFromCookedById(selected.getIdMeal());
             
-            // 4. Καθαρισμός λεπτομερειών αν χρειάζεται
+            // 4. Clear details if needed
             if (currentDisplayedMeal != null && currentDisplayedMeal.getIdMeal().equals(selected.getIdMeal())) {
                 detailsArea.clear();
                 mealImageView.setImage(null);

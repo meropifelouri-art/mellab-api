@@ -7,22 +7,31 @@ import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.FlowPane;
 
+/**
+ * The MainSceneCreator class is a scene creator which creates and handles the main scene.
+ * It keeps the main three buttons, mealsBtn, favoriteBtn and cookedBtn. It directly
+ * implements the EventHandler<MouseEvent> interface.
+ */
 public class MainSceneCreator implements EventHandler<MouseEvent> {
+	
 	FlowPane rootFlowPane;
 	Button mealsBtn, favoriteBtn, cookedBtn;
 	private String btnStyle = "-fx-background-color: #556B2F; " + 
             "-fx-text-fill: white; " +
             "-fx-font-size: 20px; " + 
             "-fx-font-weight: bold; " +
-            "-fx-background-radius: 15; " + // Λίγο στρογγυλεμένες γωνίες
-            "-fx-cursor: hand;";            // Χεράκι στο ποντίκι
+            "-fx-background-radius: 15; " + // circular corners
+            "-fx-cursor: hand;";            // hand on mouse
 	
+	/**
+     * The MainSceneCreator constructor creates the Main scene.
+     */
 	public MainSceneCreator() {
-		
 	
+		/* Inside the rootFlowPane FlowPane there is the meals button,
+		 * the favorites button and the cooked button */
 		rootFlowPane=new FlowPane();
 		rootFlowPane.setStyle("-fx-background-color: #F0F5E5;");
-		
 		
     	mealsBtn=new Button("SEARCH RECIPES");
     	mealsBtn.setMinSize(250, 150);
@@ -44,29 +53,30 @@ public class MainSceneCreator implements EventHandler<MouseEvent> {
     	rootFlowPane.setHgap(40);
     	rootFlowPane.setAlignment(Pos.CENTER);
     	
+    	// Events
     	mealsBtn.setOnMouseClicked(this);
-    	
     	favoriteBtn.setOnMouseClicked(this);
     	cookedBtn.setOnMouseClicked(this);
 	}
 	
 	Scene createScene() {
 		 return new Scene(rootFlowPane, 1100, 700);
-	
 	}
-	
 
 	@Override
 	public void handle(MouseEvent event) {
 		if(event.getSource() == mealsBtn) {
+			// Switch to Meal Scene
 			App.primaryStage.setScene(App.mealScene);
    		}
    		else if(event.getSource() == favoriteBtn) {
+   			// Switch to Favorites Scene
    			FavoriteSceneCreator fav = new FavoriteSceneCreator();
             App.primaryStage.setScene(fav.createScene());
             App.primaryStage.setTitle("Meal Lab - Favorites");
    		}
    		else if(event.getSource() == cookedBtn) {
+   			// Switch to Cooked Scene
    			CookedSceneCreator cooked = new CookedSceneCreator();
             App.primaryStage.setScene(cooked.createScene());	
             App.primaryStage.setTitle("Cooked History");

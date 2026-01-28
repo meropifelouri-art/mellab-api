@@ -68,6 +68,7 @@ public class MealSceneCreator extends OtherSceneCreator {
         backBtn.setOnMouseClicked(this);
     }
     
+    @Override
     protected void createTopContainer(String title) {
     	
     	topContainer = new VBox(15);
