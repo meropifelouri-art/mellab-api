@@ -79,7 +79,7 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         
         TableColumn<MealInfo, String> idCol = new TableColumn<>("ID");
         idCol.setCellValueFactory(new PropertyValueFactory<>("idMeal"));
-        idCol.setPrefWidth(60);
+        idCol.setPrefWidth(80);
         idCol.setStyle("-fx-alignment: CENTER; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2F4F4F;");
         
         TableColumn<MealInfo, String> imageCol = new TableColumn<>("Photo");
@@ -91,7 +91,7 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
             @Override
             public TableCell<MealInfo, String> call(TableColumn<MealInfo, String> param) {
                 return new TableCell<MealInfo, String>() {
-                    final ImageView imageView = new ImageView();
+                     ImageView imageView = new ImageView();
                     @Override
                     protected void updateItem(String url, boolean empty) {
                         super.updateItem(url, empty);
@@ -99,9 +99,9 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
                             setGraphic(null);
                         } else {
                             imageView.setImage(new Image(url, true)); 
-                            imageView.setFitHeight(70); 
+                            imageView.setFitHeight(40); 
                             imageView.setPreserveRatio(true);
-                            
+                            mealImageView.setFitWidth(300);
                             // Στρογγυλεμeνες aκρες, αλλα δεν μ αρεσει τλκ
                             javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle(
                                 imageView.getFitHeight(), imageView.getFitHeight()
@@ -123,14 +123,16 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         nameCol.setStyle("-fx-alignment: CENTER; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2F4F4F;");
 
         mealTableView.getColumns().addAll(idCol, imageCol, nameCol);
+        //για να μην υπαρχει  στηλη
+        mealTableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
     }
 	
 	protected void createDetailsBox() {
     	
     	detailsBox = new VBox(15);
-        detailsBox.setPadding(new Insets(0, 0, 0, 20));
+        detailsBox.setPadding(new Insets(0, 0, 0, 15));
         detailsBox.setAlignment(Pos.TOP_CENTER);
-        detailsBox.setPrefWidth(350);
+        detailsBox.setPrefWidth(430);
 
         showDetailsBtn = new Button("Show Full Details");
         showDetailsBtn.setStyle(OLIVE_BTN);
