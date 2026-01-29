@@ -33,6 +33,14 @@ import gr.unipi.meallab.model1.MealInfo;
 import gr.unipi.meallab.services.MealAPIService;
 import javafx.event.EventHandler;
 
+/**
+ * The MealSceneCreator class is a scene creator which creates and handles the meals
+ * scene. It keeps almost all of the buttons, text fields and labels of the app (searchByIngredientBtn,
+ * searchMealBtn, randomMealBtn, addToFavoritesBtn, addToCookedBtn) and inherits the
+ * showDetailsBtn, the backBtn, the removeFromFavoritesBtn and the removeFromCookedBtn fields from
+ * the OtherSceneCreator class. It also inherits many more fields and methods from the
+ * OtherSceneCreator class and implements the EventHandler<MouseEvent> interface.
+ */
 public class MealSceneCreator extends OtherSceneCreator {
 
 	Label searchLbl;
@@ -40,18 +48,25 @@ public class MealSceneCreator extends OtherSceneCreator {
     Button searchByIngredientBtn, searchMealBtn, randomMealBtn;
     Button addToFavoritesBtn, addToCookedBtn;
 
+    /**
+     * The MealSceneCreator constructor creates the Meals scene.
+     */
     public MealSceneCreator() {
     	
+    	/* Inside the rootPane BorderPane there is the top container, the meals
+         * table and the meal details box */
     	rootPane = new BorderPane();
         rootPane.setPadding(new Insets(20));
         rootPane.setStyle(BG_COLOR);
-
+        
+        // -------------------------------------------
+        // --- Top (Top Container) ---
         createTopContainer("TheMealDB");
-        
         rootPane.setTop(topContainer);
-
-        createMealTableView();
         
+        // -------------------------------------------
+        // --- Center (Meals Table) ---
+        createMealTableView();
         rootPane.setCenter(mealTableView);
 
         // --- Right (Details) ---
@@ -68,8 +83,18 @@ public class MealSceneCreator extends OtherSceneCreator {
         backBtn.setOnMouseClicked(this);
     }
     
+    /**
+     * The createTopContainer method builds the top container. It contains almost
+     * all of the buttons, fields and labels of the app (already described in the class
+     * javadoc).
+     * 
+     * @param title the text to show as a title on the top of the scene
+     */
     @Override
     protected void createTopContainer(String title) {
+    	
+    	// We create the topContainer with the topControls inside of it
+    	// We add buttons inside of the topControls FlowPane
     	
     	topContainer = new VBox(15);
         topContainer.setAlignment(Pos.CENTER);
@@ -123,6 +148,7 @@ public class MealSceneCreator extends OtherSceneCreator {
     @Override
     public void handle(MouseEvent event) {
         if (event.getSource() == backBtn) {
+        	// Change scene back to Main Scene
             App.primaryStage.setTitle("Meal Lab Main");
             App.primaryStage.setScene(App.mainScene);
         }
@@ -135,28 +161,32 @@ public class MealSceneCreator extends OtherSceneCreator {
         else if (event.getSource() == randomMealBtn) {
             showRandomMeal();        
         }
-     // --- ΕΔΩ ΕΙΝΑΙ Η ΑΛΛΑΓΗ ΓΙΑ TA FAVORITES ---
         else if (event.getSource() == addToFavoritesBtn) {
             super.addToFavorites();
         }
-        // --- ΕΔΩ ΕΙΝΑΙ Η ΑΛΛΑΓΗ ΓΙΑ TA COOKED ---
         else if (event.getSource() == addToCookedBtn) {
             super.addToCooked();
         }
-        // -------------------------------------------
-        
         else if (event.getSource() == showDetailsBtn) {
             super.showDetails();
         }
     }
 
     private void performSearch(boolean byIngredient) {
+    	
+    	// 1. Get the query from the search field and remove any spaces at the start
+    	//	  and at the end
         String query = paramField.getText().trim();
+        
         if (query.isEmpty()) {
             showError("Input Error", "Please enter a search term.");
             return;
         }
+        
         try {
+        	// 2. Call the searchByIngredient or searchByName methods from the meallab-api
+        	//	  according to the value of byIngredient and store the results in the
+        	//    results variable
             List<MealInfo> results;
             if (byIngredient) {
                 results = mas.searchByIngredient(query);
@@ -164,10 +194,13 @@ public class MealSceneCreator extends OtherSceneCreator {
                 results = mas.searchByName(query);
             }
 
+            // 3. Clear the table before adding new meals in the table
             mealTableView.getItems().clear();
+            
             if (results.isEmpty()) {
                 showInfo("No Results", "No meals found for: " + query);
             } else {
+            	// 4. Add the new meals from the results to the table
                 mealTableView.getItems().addAll(results);
             }
         } catch (MealLabAPIException e) {
@@ -178,17 +211,21 @@ public class MealSceneCreator extends OtherSceneCreator {
     private void showRandomMeal() {
     	
     	try {
+    		// 1. Call the getRandomMealDetails method from the meallab-api and store
+    		//	  the result in the randomMeal variable
             MealDetails randomMeal = mas.getRandomMealDetails();
+            
+            // 2. Keep some fields from the randomMeal variable to show them in the table
             MealInfo info = new MealInfo(
                 randomMeal.getIdMeal(), 
                 randomMeal.getStrMeal(), 
                 randomMeal.getStrMealThumb()
             );
 
-      
+            // 3. Clear the table before adding new meals in the table
             mealTableView.getItems().clear();
             
-          
+            // 4. Add the new meal from the info to the table
             mealTableView.getItems().add(info);
             showMealDetailsInUI(randomMeal);
 

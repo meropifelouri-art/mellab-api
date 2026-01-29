@@ -27,6 +27,13 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.util.Callback;
 
+/**
+ * The OtherSceneCreator abstract class is a superclass of the MealSceneCreator, the
+ * FavoriteSceneCreator and the CookedSceneCreator classes. It keeps the common buttons
+ * showDetailsBtn, backBtn, removeFromFavoritesBtn and removeFromCookedBtn of the three classes.
+ * It also keeps the common JavaFX elements of the three classes, the MealAPIService object
+ * and some CSS strings. It implements the EventHandler<MouseEvent> interface.
+ */
 public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
 	
 	BorderPane rootPane;
@@ -43,7 +50,7 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
 
     MealAPIService mas = new MealAPIService("https://www.themealdb.com/api/json/v1/1/");
 
-    String BG_COLOR = "-fx-background-color: #FFFFF0;"; // Ivory (ζαχαριιι)
+    String BG_COLOR = "-fx-background-color: #FFFFF0;"; // Ivory
  
     String OLIVE_BTN = "-fx-background-color: #556B2F; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 20; -fx-cursor: hand;";
     

@@ -12,7 +12,7 @@ import gr.unipi.meallab.model.themealdb.Meals;
  */
 public class MealDetails {
 
-    // Αφαιρέσαμε το 'final' για να μπορούμε να τα αλλάξουμε (απαραίτητο για το JSON/CSV)
+    // Removed 'final' to be able to change them (Important for JSON/CSV)
     private String idMeal;
     private String strMeal;
     private String strMealThumb;
@@ -25,12 +25,12 @@ public class MealDetails {
      */
     private List<String> ingredientsWithMeasures;
 
-    // --- 1. Ο ΚΕΝΟΣ CONSTRUCTOR (ΑΠΑΡΑΙΤΗΤΟΣ ΓΙΑ ΤΟ JSON) ---
+    // --- 1. Empty Constructor (Important for JSON) ---
     public MealDetails() {
-        // Τον χρειάζεται η Jackson βιβλιοθήκη για να δημιουργήσει το αντικείμενο
+    	// Needed by the Jackson library to create the object
     }
 
-    // --- 2. Ο CONSTRUCTOR ΠΟΥ ΕΙΧΕΣ (ΓΙΑ ΤΟ API) ---
+    // --- 2. The Main MealDetails Constructor (For the API) ---
     public MealDetails(Meals m) { 
         this.idMeal = m.getIdMeal();
         this.strMeal = m.getStrMeal();
@@ -89,7 +89,7 @@ public class MealDetails {
         return list;
     }
 
-    // --- GETTERS ---
+    // --- Getters ---
     public String getIdMeal() { return idMeal; }
     public String getStrMeal() { return strMeal; }
     public String getStrMealThumb() { return strMealThumb; }
@@ -98,7 +98,7 @@ public class MealDetails {
     public String getStrArea() { return strArea; }
     public List<String> getIngredientsWithMeasures() { return ingredientsWithMeasures; }
 
-    // --- 3. SETTERS (ΑΠΑΡΑΙΤΗΤΟΙ ΓΙΑ ΤΟ JSON) ---
+    // --- 3. Setters (Important for JSON) ---
     public void setIdMeal(String idMeal) { this.idMeal = idMeal; }
     public void setStrMeal(String strMeal) { this.strMeal = strMeal; }
     public void setStrMealThumb(String strMealThumb) { this.strMealThumb = strMealThumb; }
