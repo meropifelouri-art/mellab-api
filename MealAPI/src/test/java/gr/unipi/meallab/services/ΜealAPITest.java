@@ -10,7 +10,7 @@ import gr.unipi.meallab.model1.MealDetails;
 import gr.unipi.meallab.model1.MealInfo;
 import gr.unipi.meallab.services.MealAPIService;
 
-public class mealAPITest {
+public class ΜealAPITest {
 
     @Test
     public void testSearchByIngredient() throws MealLabAPIException {
@@ -94,7 +94,7 @@ public class mealAPITest {
         Assert.assertNotNull(details.getStrInstructions());
         Assert.assertFalse(details.getIngredientsWithMeasures().isEmpty());
 
-        System.out.println("MEAL DETAILS"
+        System.out.println("Wrapper Meal Details Test"
                 + "\nID: " + details.getIdMeal()
                 + "\nName: " + details.getStrMeal()
                 + "\nCategory: " + details.getStrCategory()
@@ -102,7 +102,24 @@ public class mealAPITest {
                 + "\nIngredients: " + details.getIngredientsWithMeasures().size()
                 + "\n--------------------");
     }
+    @Test
+    public void testRandomMealDetails() throws MealLabAPIException {
+        // Φτιάχνουμε το service 
+        MealAPIService mas = new MealAPIService("https://www.themealdb.com/api/json/v1/1/");
+        
+        // Καλούμε την wrapper μέθοδο 
+        MealDetails details = mas.getRandomMealDetails();
 
+        // Ελέγχουμε ότι δεν ήρθε κενό
+        Assert.assertNotNull(details);
+        Assert.assertNotNull(details.getIdMeal());
+
+        // Τυπώνουμε για να το δούμε στην κονσόλα
+        System.out.println("Wrapper Random Details Test"
+                + "\nID: " + details.getIdMeal()
+                + "\nName: " + details.getStrMeal()
+                + "\n--------------------");
+    }
     @Test
     public void testLookupInvalidIdThrowsException() {
         MealAPIService mas = new MealAPIService("https://www.themealdb.com/api/json/v1/1/");
