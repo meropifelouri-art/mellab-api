@@ -113,7 +113,7 @@ public class FavoriteSceneCreator extends OtherSceneCreator {
     	
     	titleLbl = new Label(title);
     	titleLbl.setFont(Font.font("Verdana", FontWeight.BOLD, 28));
-        titleLbl.setTextFill(Color.web("#2F4F4F")); // Dark Slate Gray
+    	titleLbl.setStyle("-fx-text-fill: #2F4F4F;");
         
         topControls = new FlowPane();
         topControls.setHgap(15);
@@ -147,8 +147,22 @@ public class FavoriteSceneCreator extends OtherSceneCreator {
         }
         
         else if (event.getSource() == addToCookedBtn) {
-        	super.addToCooked();
+        	// Ελέγχουμε αν έχει επιλέξει κάτι ο χρήστης
+            MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+
+            if (selected != null) {
+                // 1. Πρώτα το προσθέτουμε στα Cooked (καλώντας τη μέθοδο του γονέα)
+                super.addToCooked();
+
+                // 2. Αμέσως μετά το διαγράφουμε από τα Favorites (καλώντας την τοπική μέθοδο)
+                removeFromFavorites();
+                
+                // Έτσι πετυχαίνουμε τη "Μετακίνηση" (Move) από τη μία λίστα στην άλλη
+            } else {
+                showError("Selection Error", "Please select a meal to move.");
+            }
         }
+        
 		else if (event.getSource() == showDetailsBtn) {
             super.showDetails();
         }

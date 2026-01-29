@@ -70,7 +70,7 @@ public class CookedSceneCreator extends OtherSceneCreator {
         // 2. We take the Cooked list from the Manager (MealDataManager class)
         List<MealDetails> cookedList = MealDataManager.getCooked();
         
-        System.out.println("DEBUG: Cooked list size: " + cookedList.size());
+        System.out.println("Loading Cooked... Found: " + cookedList.size());
         
         // 3. We fill up the table with the Cooked list from the Manager
         for (MealDetails m : cookedList) {
@@ -112,7 +112,7 @@ public class CookedSceneCreator extends OtherSceneCreator {
     	
     	titleLbl = new Label(title);
     	titleLbl.setFont(Font.font("Verdana", FontWeight.BOLD, 28));
-        titleLbl.setTextFill(Color.web("#2F4F4F")); // Dark Slate Gray
+    	titleLbl.setStyle("-fx-text-fill: #2F4F4F;");
         
         topControls = new FlowPane();
         topControls.setHgap(15);
@@ -142,8 +142,24 @@ public class CookedSceneCreator extends OtherSceneCreator {
             App.primaryStage.setScene(App.mainScene);
         }
 		else if (event.getSource() == addToFavoritesBtn) {
-			super.addToFavorites();
-		}
+			// ΕΛΕΓΧΟΣ: Έχει επιλέξει κάτι ο χρήστης;
+						MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
+						
+						if (selected != null) {
+							// 1. Πρώτα το προσθέτουμε στα Αγαπημένα (χρησιμοποιώντας τη μέθοδο του γονέα)
+							super.addToFavorites();
+							
+							// 2. Μετά το διαγράφουμε από τα Μαγειρεμένα (χρησιμοποιώντας την τοπική μέθοδο)
+							removeFromCooked();
+							
+							// Προαιρετικά: Ενημέρωση χρήστη ότι έγινε ΜΕΤΑΚΙΝΗΣΗ
+							// (Αν η super.addToFavorites πετάει δικό της Alert, ίσως να μη χρειάζεται αυτό)
+							// System.out.println("Moved from Cooked to Favorites");
+						} else {
+							showError("Selection Error", "Please select a meal to move.");
+						}
+					}
+		
       
         else if (event.getSource() == removeFromCookedBtn) {
         	removeFromCooked();

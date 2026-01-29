@@ -80,11 +80,13 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         TableColumn<MealInfo, String> idCol = new TableColumn<>("ID");
         idCol.setCellValueFactory(new PropertyValueFactory<>("idMeal"));
         idCol.setPrefWidth(60);
+        idCol.setStyle("-fx-alignment: CENTER; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2F4F4F;");
         
         TableColumn<MealInfo, String> imageCol = new TableColumn<>("Photo");
         imageCol.setCellValueFactory(new PropertyValueFactory<>("strMealThumb"));
         imageCol.setPrefWidth(120);
-
+        imageCol.setStyle("-fx-alignment: CENTER;");
+        
         imageCol.setCellFactory(new Callback<TableColumn<MealInfo, String>, TableCell<MealInfo, String>>() {
             @Override
             public TableCell<MealInfo, String> call(TableColumn<MealInfo, String> param) {
@@ -147,7 +149,7 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         detailsArea.setPromptText("Select a meal to see details...");
         detailsArea.setPrefHeight(400);
        
-        detailsArea.setStyle("-fx-control-inner-background: #F5F5DC; -fx-font-family: 'Consolas'; -fx-text-fill: #333333;"); 
+        detailsArea.setStyle("-fx-control-inner-background: #fdf5e6; -fx-font-family: 'Segoe UI'; -fx-text-fill: #2F4F4F;"); 
 
         detailsBox.getChildren().addAll(showDetailsBtn, mealImageView, detailsArea);
     }

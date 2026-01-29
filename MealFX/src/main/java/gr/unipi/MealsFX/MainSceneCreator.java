@@ -66,7 +66,9 @@ public class MainSceneCreator implements EventHandler<MouseEvent> {
 	@Override
 	public void handle(MouseEvent event) {
 		if(event.getSource() == mealsBtn) {
-			App.primaryStage.setScene(App.mealScene);
+			MealSceneCreator mealCreator = new MealSceneCreator();
+	        App.primaryStage.setScene(mealCreator.createScene());
+	        App.primaryStage.setTitle("Meal Lab - Search");
    		}
    		else if(event.getSource() == favoriteBtn) {
    			// Switch to Favorites Scene

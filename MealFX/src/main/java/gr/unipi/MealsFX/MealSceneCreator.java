@@ -102,7 +102,7 @@ public class MealSceneCreator extends OtherSceneCreator {
 
         titleLbl = new Label(title);
         titleLbl.setFont(Font.font("Verdana", FontWeight.BOLD, 28));
-        titleLbl.setTextFill(Color.web("#2F4F4F")); // Dark Slate Gray 
+        titleLbl.setStyle("-fx-text-fill: #2F4F4F;");
 
         topControls = new FlowPane();
         topControls.setHgap(15);

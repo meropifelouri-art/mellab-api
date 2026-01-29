@@ -36,7 +36,7 @@ public class MealDataManager {
     public static void loadData() {
         favoriteList = loadList(favFile);
         cookedList = loadList(cookedFile);
-        System.out.println("Loaded: Favs=" + favoriteList.size() + ", Cooked=" + cookedList.size());
+        System.out.println("Loaded: Favorites=" + favoriteList.size() + ", Cooked=" + cookedList.size());
     }
 
     /**
