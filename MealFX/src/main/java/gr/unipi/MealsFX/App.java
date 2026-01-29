@@ -40,7 +40,7 @@ public class App extends Application  {
          CookedSceneCreator cookedSceneCreator = new CookedSceneCreator();
          App.cookedScene = cookedSceneCreator.createScene();
 
-         App.primaryStage.setTitle("MainFx Window");
+         App.primaryStage.setTitle("MainFX Window");
          App.primaryStage.setScene(App.mainScene);
          App.primaryStage.show();
      }
