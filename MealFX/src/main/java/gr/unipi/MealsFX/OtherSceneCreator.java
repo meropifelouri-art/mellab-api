@@ -69,7 +69,11 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
     Scene createScene() {
 		return new Scene(rootPane, 1100, 700);
 	}
-	
+    
+    /**
+     * Creates and configures the Meals TableView.
+     * Includes special handling for rendering images inside table cells.
+     */
 	protected void createMealTableView() {
     	
     	mealTableView = new TableView<>();
@@ -87,6 +91,7 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         imageCol.setPrefWidth(120);
         imageCol.setStyle("-fx-alignment: CENTER;");
         
+     // Custom logic to display an ImageView instead of a URL string
         imageCol.setCellFactory(new Callback<TableColumn<MealInfo, String>, TableCell<MealInfo, String>>() {
             @Override
             public TableCell<MealInfo, String> call(TableColumn<MealInfo, String> param) {
@@ -98,11 +103,12 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
                         if (empty || url == null) {
                             setGraphic(null);
                         } else {
+                        	// Load image (background loading = true) to prevent UI freezing
                             imageView.setImage(new Image(url, true)); 
                             imageView.setFitHeight(40); 
                             imageView.setPreserveRatio(true);
                             mealImageView.setFitWidth(300);
-                            // Στρογγυλεμeνες aκρες, αλλα δεν μ αρεσει τλκ
+                         // Clip the image to have rounded corners
                             javafx.scene.shape.Rectangle clip = new javafx.scene.shape.Rectangle(
                                 imageView.getFitHeight(), imageView.getFitHeight()
                             );
@@ -123,10 +129,15 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         nameCol.setStyle("-fx-alignment: CENTER; -fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #2F4F4F;");
 
         mealTableView.getColumns().addAll(idCol, imageCol, nameCol);
-        //για να μην υπαρχει  στηλη
+        
+        //three columns instead of four
         mealTableView.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
     }
 	
+	/**
+     * Creates the right-side VBox containing the meal image, 
+     * the "Show Full Details" button, and the details text area.
+     */
 	protected void createDetailsBox() {
     	
     	detailsBox = new VBox(15);
@@ -142,7 +153,8 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         mealImageView = new ImageView();
         mealImageView.setFitWidth(280);
         mealImageView.setPreserveRatio(true);
-
+        
+        // Drop shadow effect for the image
         mealImageView.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
 
         detailsArea = new TextArea();
@@ -156,6 +168,11 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         detailsBox.getChildren().addAll(showDetailsBtn, mealImageView, detailsArea);
     }
 	
+	/**
+     * Displays the data of a MealDetails object in the UI (Right Pane).
+     * Formats ingredients and instructions into a readable string.
+     * * @param m The MealDetails object containing full meal information
+     */
 	protected void showMealDetailsInUI(MealDetails m) {
 		
 		try {
@@ -169,7 +186,8 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         } catch (Exception e) {
             System.err.println("Image load failed: " + e.getMessage());
         }
-
+		
+		// Build the display string using StringBuilder for performance
         StringBuilder sb = new StringBuilder();
         sb.append("NAME: ").append(m.getStrMeal()).append("\n");
         sb.append("CATEGORY: ").append(m.getStrCategory()).append("\n");
@@ -186,20 +204,24 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         detailsArea.setScrollTop(0);
 	}
 	
+	/**
+     * Logic to add the selected meal to Favorites.
+     * Fetches full details from API and saves via Manager.
+     */
 	protected void addToFavorites() {
 		
-		// 1. Βλέπουμε τι έχει επιλέξει ο χρήστης στον πίνακα
+		// 1. Get user selection from table
         MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
         
         if (selected != null) {
             try {
-                // 2. ΚΑΤΕΒΑΣΜΑ: Φέρνουμε τα πλήρη στοιχεία από το API τώρα!
+                // 2. Get full details from the API
                 MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
                 
-                // 3. ΕΜΦΑΝΙΣΗ: Τα δείχνουμε και δεξιά (καλό UX)
+                // 3.  Show details in the UI (Good UX)
                 showMealDetailsInUI(details);
                 
-                // 4. ΑΠΟΘΗΚΕΥΣΗ: Στέλνουμε στον Manager
+                // 4. Pass to the Data Manager
                 MealDataManager.addToFavorites(details);
                 
                 showInfo("Success", "Added to Favorites!");
@@ -211,20 +233,23 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         }
 	}
 	
+	/**
+     * Logic to add the selected meal to Cooked History.
+     */
 	protected void addToCooked() {
 		
-		// 1. Βλέπουμε τι έχει επιλέξει ο χρήστης
+		// 1. Get user selection
         MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
         
         if (selected != null) {
             try {
-                // 2. ΚΑΤΕΒΑΣΜΑ
+                // 2. FETCH Details
                 MealDetails details = mas.getMealDetailsById(selected.getIdMeal());
                 
-                // 3. ΕΜΦΑΝΙΣΗ
+                // 3. DISPLAY Details
                 showMealDetailsInUI(details);
                 
-                // 4. ΑΠΟΘΗΚΕΥΣΗ
+                // 4. SAVE Details
                 MealDataManager.addToCooked(details);
                 
                 showInfo("Success", "Marked as Cooked!");
@@ -236,6 +261,9 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         }
 	}
 	
+	/**
+     * Helper method to show full details when the corresponding button is clicked.
+     */
 	protected void showDetails() {
 		
 		MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
@@ -251,6 +279,7 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         }
 	}
 	
+	// Helper method to display Error Alerts
 	protected void showError(String title, String content) {
         Alert a = new Alert(AlertType.ERROR);
         a.setTitle(title);
@@ -259,6 +288,7 @@ public abstract class OtherSceneCreator implements EventHandler<MouseEvent> {
         a.show();
     }
 	
+	// Helper method to display Information Alerts
 	protected void showInfo(String title, String content) {
         Alert a = new Alert(AlertType.INFORMATION);
         a.setTitle(title);

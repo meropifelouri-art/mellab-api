@@ -147,18 +147,22 @@ public class FavoriteSceneCreator extends OtherSceneCreator {
         }
         
         else if (event.getSource() == addToCookedBtn) {
-        	// Ελέγχουμε αν έχει επιλέξει κάτι ο χρήστης
+        	// Check: Verify if a meal is selected in the TableView
             MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
 
             if (selected != null) {
-                // 1. Πρώτα το προσθέτουμε στα Cooked (καλώντας τη μέθοδο του γονέα)
+            	
+            	//  Transfer meal from 'Favorites' to 'Cooked'
+                
+                // 1. Add to the Cooked list using the parent's (OtherSceneCreator) logic
                 super.addToCooked();
 
-                // 2. Αμέσως μετά το διαγράφουμε από τα Favorites (καλώντας την τοπική μέθοδο)
+                // 2. Immediately remove from current Favorites list using local method
                 removeFromFavorites();
                 
-                // Έτσι πετυχαίνουμε τη "Μετακίνηση" (Move) από τη μία λίστα στην άλλη
+             // This sequence effectively performs a "Move" operation between JSON files
             } else {
+            	// Validation: Prompt user if no selection exists
                 showError("Selection Error", "Please select a meal to move.");
             }
         }

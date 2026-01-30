@@ -52,21 +52,21 @@ public class MealAPIService {
 	        URIBuilder uriBuilder = new URIBuilder(API_URL + "search.php")
 	                .addParameter("s", name);
 
-	        // Κατασκευάζεται ένα URI object μέσω του URIBuilder
+	        // we build a URI object from URIBuilder
 	        URI uri = uriBuilder.build();
 
-	        // Κατασκευάζεται ένα HTTP get request
+	        // we build HTTP get request
 	        HttpGet getRequest = new HttpGet(uri);
 	        
-	        // Κατασκευάζεται ο HTTP client (κάτι σαν το Postman)
+	        // we build HTTP client 
 	        CloseableHttpClient httpclient = HttpClients.createDefault();
 
-	        // Μέσω του HTTP client, στέλνεται το get request στο TheMealDB API
-	        // και λαμβάνεται το αντίστοιχο response
+	        // The HTTP client sends the GET request to TheMealDB API 
+	        // and receives the corresponding response
 	        CloseableHttpResponse response = httpclient.execute(getRequest);
 
-	        // Από το response λαμβάνεται το body (το περιεχόμενο) του
-	        // ως stream δεδομένων
+	        // The body (content) of the response is retrieved 
+	        // as a data stream
 	        HttpEntity entity = response.getEntity();
 
 	        ObjectMapper mapper = new ObjectMapper();
@@ -76,13 +76,13 @@ public class MealAPIService {
 	                    + response.getStatusLine().getStatusCode());
 	        }
 
-	        // Εδώ τοποθετείται το body του server response μαζί με την κλάση POJO
-	        // και δημιουργείται ένα object του server response από την κλάση POJO
+	        // The server response body is passed to the ObjectMapper along with the POJO class 
+	        // to create a Java object representation of the response
 	        MealsResult generatedMealsResultObject = mapper.readValue(entity.getContent(), MealsResult.class);
 
-	        // Αν δεν βρεθεί τίποτα, το TheMealDB γυρνάει meals = null
+	        // if nothing returns, TheMealDB returns meals = null
 	        if (generatedMealsResultObject.getMeals() == null) {
-	            return mealInfoList; // κενή λίστα
+	            return mealInfoList; // empty list
 	        }
 
 	        for (Meals m : generatedMealsResultObject.getMeals()) {
@@ -137,9 +137,9 @@ public class MealAPIService {
 
 	        MealsResult generatedMealsResultObject = mapper.readValue(entity.getContent(), MealsResult.class);
 
-	        // Αν δεν βρεθεί τίποτα, το TheMealDB γυρνάει meals = null
+	        // if nothing returns, the TheMealDB returns meals = null
 	        if (generatedMealsResultObject.getMeals() == null) {
-	            return mealInfoList; // κενή λίστα
+	            return mealInfoList; // empty list
 	        }
 
 	        for (Meals m : generatedMealsResultObject.getMeals()) {

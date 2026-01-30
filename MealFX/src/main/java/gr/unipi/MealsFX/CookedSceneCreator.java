@@ -142,20 +142,20 @@ public class CookedSceneCreator extends OtherSceneCreator {
             App.primaryStage.setScene(App.mainScene);
         }
 		else if (event.getSource() == addToFavoritesBtn) {
-			// ΕΛΕΓΧΟΣ: Έχει επιλέξει κάτι ο χρήστης;
+			// Check: Has the user selected a meal from the table?
 						MealInfo selected = mealTableView.getSelectionModel().getSelectedItem();
 						
 						if (selected != null) {
-							// 1. Πρώτα το προσθέτουμε στα Αγαπημένα (χρησιμοποιώντας τη μέθοδο του γονέα)
+							
+							// Logic: Move meal from 'Cooked' to 'Favorites'
+							// 1. Add to Favorites list using the parent's (OtherSceneCreator) method
 							super.addToFavorites();
 							
-							// 2. Μετά το διαγράφουμε από τα Μαγειρεμένα (χρησιμοποιώντας την τοπική μέθοδο)
+							// 2. Remove from the current 'Cooked' list using the local method
 							removeFromCooked();
-							
-							// Προαιρετικά: Ενημέρωση χρήστη ότι έγινε ΜΕΤΑΚΙΝΗΣΗ
-							// (Αν η super.addToFavorites πετάει δικό της Alert, ίσως να μη χρειάζεται αυτό)
-							// System.out.println("Moved from Cooked to Favorites");
-						} else {
+							} else {
+								
+							// Validation: Show error if no row is selected
 							showError("Selection Error", "Please select a meal to move.");
 						}
 					}

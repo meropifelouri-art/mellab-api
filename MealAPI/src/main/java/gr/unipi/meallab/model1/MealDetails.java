@@ -71,7 +71,7 @@ public class MealDetails {
             m.getStrMeasure16(), m.getStrMeasure17(), m.getStrMeasure18(), m.getStrMeasure19(), m.getStrMeasure20()
         };
 
-        // Fill 'list' with ingredients and their corresponding measures
+        // Fill 'list' with ingredients and their measures
         for (int i = 0; i < ingredients.length; i++) { 
             String ing = ingredients[i];
             if (ing == null || ing.trim().equals("")) { 
